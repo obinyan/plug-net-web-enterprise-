@@ -1,0 +1,713 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Plugnet Web Enterprise delivers world-class web solutions, SEO optimization, and digital innovation for businesses worldwide. Empowering global brands with cutting-edge technology." />
+        <meta name="keywords" content="global web solutions, international SEO, digital innovation, Plugnet Web Enterprise" />
+        <meta property="og:title" content="Plugnet Web Enterprise | Global Web Solutions" />
+        <meta property="og:description" content="Innovative web and digital services for businesses worldwide." />
+        <meta property="og:image" content="https://plugnetwebenterprise.com.ng/favicon.png" />
+        <meta property="og:url" content="https://plugnetwebenterprise.com.ng" />
+        <meta property="og:type" content="website" />
+        <meta name="robots" content="index, follow" />
+        <title>PlugNet Web Enterprise | Global Web Solutions & Digital Innovation</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Bruno+Ace&family=Bona+Nova:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+        <link rel="apple-touch-icon" type="image/png" href="/favicon.png">
+        <link rel="canonical" href="https://plugnetwebenterprise.com.ng/" />
+
+        <!-- 1. JSON-LD Structured Data (non-blocking, metadata first) -->
+        <script type="application/ld+json">
+            {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Plugnet Web Enterprise",
+            "url": "https://plugnetwebenterprise.com.ng",
+            "logo": "https://plugnetwebenterprise.com.ng/favicon.png",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+234-903-181-0995",
+                "contactType": "customer service"
+            }
+            }
+        </script>
+
+        <!-- 2. Google Analytics (async, tracking) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-3QKSCYPP8X"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-3QKSCYPP8X');
+        </script>
+    </head>
+
+    <body>
+        <header>
+            <div class="top-bar">
+
+                <div class="logo">
+                    <img src="plugnet 2 logo white 2.png" alt="Plug-Net Studio logo">
+                </div>
+
+                <nav class="nav-pill" id="navPill">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#services">Service</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </nav>
+
+                <a href="https://wa.me/2349031810995" target="_blank" class="button-link">Get in Touch</a>
+
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <!-- Mobile dropdown menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#services">Service</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+                <a href="https://wa.me/2349031810995" target="_blank" class="button-link mobile-cta">Get in Touch</a>
+            </div>
+
+            <div class="hero-section">
+                <video class="hero-video" autoplay muted loop playsinline poster="hero-poster.jpg">
+                    <source src="12716-241674181_medium.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+
+                <div class="heading">
+                    <p class="welcome-text">Welcome to</p>
+                    <h1 class="hero-title">Plug-Net Studio.</h1>
+                </div>
+            </div>
+        </header>
+        <section>
+            <!-- ===== Services section ===== -->
+            <div class="services" id="services">
+                <div class="service-heading">
+                    <h2>Services</h2>
+                    <p>
+                        We offer a range of services to help you
+                        achieve your online goals. Whether you
+                        need a new website, a redesign, or ongoing
+                        support, I'm here to help.
+                    </p>
+                </div>
+                <div class="service-body">
+                    <div class="service-card">
+                        <h3>Website Design &amp; Development</h3>
+                        <p>
+                            We combine thoughtful design and expert development 
+                            to create websites that captivate your audience, 
+                            build trust, and turn visitors into customers.
+                        </p>
+                        <button type="button" class="consult-btn" data-service="Web Design &amp; Development">
+                            Book a Consultation <span class="arrow" aria-hidden="true">&#8594;</span>
+                        </button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>Website Maintenance &amp; Update</h3>
+                        <p>
+                            We ensure websites stay visually appealing, user-friendly,
+                            and up to date by providing ongoing maintenance,
+                            content updates, and performance optimizations for a
+                            seamless user experience.
+                        </p>
+                        <button type="button" class="consult-btn" data-service="Website Maintenance &amp; Update">
+                            Book a Consultation <span class="arrow" aria-hidden="true">&#8594;</span>
+                        </button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>UI/UX Design</h3>
+                        <p>
+                            We create user-centered designs that prioritize
+                            usability and aesthetics, ensuring a seamless
+                            experience across all devices and platforms.
+                        </p>
+                        <button type="button" class="consult-btn" data-service="UI/UX Design">
+                            Book a Consultation <span class="arrow" aria-hidden="true">&#8594;</span>
+                        </button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>E-commerce Services</h3>
+                        <p>
+                            We create seamless online shopping experiences that 
+                            showcase your products, build customer confidence, 
+                            and turn more visitors into loyal buyers.
+                        </p>
+                        <button type="button" class="consult-btn" data-service="E-commerce Services">
+                            Book a Consultation <span class="arrow" aria-hidden="true">&#8594;</span>
+                        </button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>Email Marketing</h3>
+                        <p>
+                            We help businesses drive more sales and customer 
+                            retention with strategic email campaigns that 
+                            deliver the right message to the right audience 
+                            at the right time.
+                        </p>
+                        <button type="button" class="consult-btn" data-service="Email Marketing">
+                            Book a Consultation <span class="arrow" aria-hidden="true">&#8594;</span>
+                        </button>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>SEO Optimization</h3>
+                        <p>
+                            We optimize your website for search engines so 
+                            your business gets discovered faster, reaches 
+                            the right audience, and generates consistent organic traffic.
+                        </p>
+                        <button type="button" class="consult-btn" data-service="SEO Optimization">
+                            Book a Consultation <span class="arrow" aria-hidden="true">&#8594;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== Book a Consultation modal (shared by every card above) ===== -->
+            <div class="consult-overlay" id="consultOverlay">
+                <div class="consult-modal" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+                    <button type="button" class="consult-close" id="consultClose" aria-label="Close">&times;</button>
+
+                    <h3 id="consultTitle">Book a Consultation</h3>
+                    <p class="consult-subtitle" id="consultSubtitle">Tell us a bit about your project and we'll get back to you.</p>
+
+                    <form action="https://usebasin.com/f/9aba4f1e5450" method="post" target="_blank" novalidate>
+                        <label for="consult-name">Full Name:</label>
+                        <input type="text" id="consult-name" name="name" autocomplete="name" required>
+
+                        <label for="consult-email">Email:</label>
+                        <input type="email" id="consult-email" name="email" autocomplete="email" required>
+
+                        <label for="consult-service">Service:</label>
+                        <input type="text" id="consult-service" name="service" readonly>
+
+                        <label for="consult-message">Message:</label>
+                        <textarea id="consult-message" name="message" rows="4" placeholder="Tell us a little about what you need..." required></textarea>
+
+                        <button type="submit" class="consult-submit">Send Request</button>
+                    </form>
+
+                    <div class="consult-divider"><span>or</span></div>
+
+                    <a href="#" id="consultWhatsapp" target="_blank" class="consult-whatsapp">
+                        Continue on WhatsApp <span class="arrow" aria-hidden="true">&#8594;</span>
+                    </a>
+                </div>
+            </div>
+            <!-- ===== Image slider section ===== -->
+            <section class="slider-section" id="portfolio-slider">
+                <div class="slider-heading">
+                    <h2>What We Do</h2>
+                </div>
+
+                <div class="slider-wrapper">
+                    <button class="slider-arrow prev" id="sliderPrev" aria-label="Previous slide">&#8249;</button>
+
+                    <div class="slider-viewport">
+                        <div class="slider-track" id="sliderTrack">
+                            <div class="slide"><img src="slide-1.jfif" alt="Project preview 1"></div>
+                            <div class="slide"><img src="slide-2.jfif" alt="Project preview 2"></div>
+                            <div class="slide"><img src="slide-3.jfif" alt="Project preview 3"></div>
+                            <div class="slide"><img src="slide-4.jfif" alt="Project preview 4"></div>
+                            <!--<div class="slide"><img src="slide-5.jpg" alt="Project preview 5"></div>-->
+                        </div>
+                    </div>
+
+                    <button class="slider-arrow next" id="sliderNext" aria-label="Next slide">&#8250;</button>
+                </div>
+
+                <div class="slider-dots" id="sliderDots"></div>
+            </section>
+            <!-- ===== Projects section ===== -->
+            <div class="projects" id="projects">
+                <div class="project-heading">
+                    <h2>Our Work</h2>
+                </div>
+                <div class="project-body">
+
+                    <a class="project" href="https://abrinowears.com" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 11 b.jpg" alt="Ofuna — multidisciplinary artist portfolio website" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Abrinowears</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="https://bibibeautyltd.com" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 16b.png" alt="Premier Dynasty Consult — real estate firm website" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Bibibeauty</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="https://www.courierplus-ng.com/" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 4.jpg" alt="NetDreams — web design agency website" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>CourierPlus</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="#" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 1.jpg" alt="Obinyan Chambers — law firm website" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Lifeline</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="https:/crowndbyvee.site" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 15.jpg" alt="CourierPlus — shipping and logistics website" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>CrownedbyVee</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="https://luona-website-o1ir.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 14.jpg" alt="Abrino Wears — fashion brand webstore" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Luona</h3>
+                        </div>
+                    </a>
+
+                    <!--<a class="project" href="https://www.coingecko.com/" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 6.jpg" alt="Crypto landing page with live pricing" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Web Design &amp; Development</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="https://www.wakamerestaurant.com/" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 7.jpg" alt="Wakame Restaurant — online ordering web app" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Responsive Web Design</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="https://gwenivere-skin.com/" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 12.jpg" alt="Gwenivere Skin — skincare eCommerce website" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>UI/UX Design</h3>
+                        </div>
+                    </a>
+
+                    <a class="project" href="https://www.giaim.com.ng/" target="_blank" rel="noopener noreferrer">
+                        <div class="project-image">
+                            <img src="project 13.jpg" alt="GIAIM — nonprofit awareness website" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <h3>Web Design &amp; Development</h3>
+                        </div>
+                    </a>-->
+
+                </div>
+            </div>
+            <div class="about" id="about">
+                <div class="about-heading">
+                    <h2>Meet the Team</h2>
+                </div>
+                <div class="about-body">
+                    <img src="About us.png" alt="about founder image">
+                </div>
+            </div>
+            <div class="contact" id="contact">
+                <div class="contact-heading">
+                    <h2>Let's Bring Your Vision To Life</h2>
+                    <p>
+                        If you have any questions or would 
+                        like to discuss a project, feel free 
+                        to reach out. We are always open to 
+                        new opportunities and collaborations
+                    </p>
+                </div>
+                <div class="contact-body">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p class="email">Email: <a href="mailto:plugnetwebenterprise@gmail.com">plugnetwebenterprise@gmail.com</a></p>
+                        <p class="phone">Phone: <a href="tel:+2349031810995">+2349031810995</a></p>
+                        <p>Location: Lagos, Nigeria</p>
+                        <p>
+                            Socials:
+                            <a class="wapp" href="https://wa.me/2349031810995" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a class="insta" href="https://www.instagram.com/_plug_net/#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <!--<a class="link" href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>-->
+                            <a class="fb" href="https://facebook.com/plugNet web enterprise" target="_blank" title="Facebook"> <i class="fab fa-facebook-f"></i> </a>
+                            <!--<a class="x" href="#" target="_blank" title="X"> <i class="fab fa-x-twitter"></i> </a>-->
+                        </p>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Contact Form</h3>
+                        <form action="https://usebasin.com/f/96e502f4e8b2" method="post" target="_blank" novalidate id="contact-form">
+                            <label for="name">Full Name:</label>
+                            <input type="text" id="name" name="name" autocomplete="name" required>
+                            
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" autocomplete="email" required>
+
+                            <label for="phone">Phone Number:</label>
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+
+                            <label for="project-type">Project Type:</label>
+                            <select id="project-type" name="project-type" required>
+                                <option value="">-- Select Project Type --</option>
+                                <option value="web-design">Web Design</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="wordpress">WordPress Website</option>
+                                <option value="ecommerce">E-commerce Website</option>
+                                <option value="ui-ux">UI/UX Design</option>
+                                <option value="website-maintenance">Website Maintenance</option>
+                                <option value="seo">SEO Optimization</option>
+                                <option value="branding">Branding & Identity</option>
+                                <option value="other">Other</option>
+                            </select>
+                            
+                            <label for="message">Message:</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                            
+                            <button type="submit">Send Message</button>
+                            <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <p>&copy; 2026 Plug-Net Web Enterprise. All rights reserved.</p>
+        </footer>
+
+        <script>
+            // ===== Contact form validation =====
+            const form = document.getElementById('contact-form');
+            const errorBox = document.getElementById('form-error');
+
+            form.addEventListener('submit', function (e) {
+                const fields = form.querySelectorAll('[required]');
+                let firstEmpty = null;
+
+                fields.forEach(field => {
+                    field.style.outline = '';
+                    if (!field.value.trim()) {
+                        field.style.outline = '2px solid #e74c3c';
+                        if (!firstEmpty) firstEmpty = field;
+                    }
+                });
+
+                if (firstEmpty) {
+                    e.preventDefault();
+                    errorBox.textContent = 'Please fill in all required fields.';
+                    firstEmpty.focus();
+                } else {
+                    errorBox.textContent = '';
+                }
+            });
+
+            // ===== Hamburger / mobile menu toggle =====
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            hamburger.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+
+            // Close the menu when a link inside it is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            // ===== Top bar background on scroll =====
+            const topBar = document.querySelector('.top-bar');
+            const SCROLL_THRESHOLD = 40;
+
+            function handleScroll() {
+                if (window.scrollY > SCROLL_THRESHOLD) {
+                    topBar.classList.add('scrolled');
+                } else {
+                    topBar.classList.remove('scrolled');
+                }
+            }
+
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // run once on load in case the page is already scrolled (e.g. on refresh)
+
+            // ===== Book a Consultation modal =====
+            const consultOverlay = document.getElementById('consultOverlay');
+            const consultClose = document.getElementById('consultClose');
+            const consultSubtitle = document.getElementById('consultSubtitle');
+            const consultServiceField = document.getElementById('consult-service');
+            const consultWhatsapp = document.getElementById('consultWhatsapp');
+            const consultNameField = document.getElementById('consult-name');
+
+            const WHATSAPP_NUMBER = '2349031810995';
+
+            function openConsultModal(service) {
+                consultServiceField.value = service;
+                consultSubtitle.textContent = `You're booking a consultation for: ${service}`;
+
+                const message = `Hi, I'd like to book a consultation for ${service}.`;
+                consultWhatsapp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+                consultOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                consultNameField.focus();
+            }
+
+            function closeConsultModal() {
+                consultOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.consult-btn').forEach(btn => {
+                btn.addEventListener('click', () => openConsultModal(btn.dataset.service));
+            });
+
+            consultClose.addEventListener('click', closeConsultModal);
+
+            // Click on the dark backdrop (but not inside the modal itself) closes it
+            consultOverlay.addEventListener('click', (e) => {
+                if (e.target === consultOverlay) closeConsultModal();
+            });
+
+            // Escape key closes it
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && consultOverlay.classList.contains('active')) {
+                    closeConsultModal();
+                }
+            });
+
+            // ===== Image slider =====
+            // Wrapped in DOMContentLoaded + scoped locals so this works regardless of
+            // where the <script> tag sits, and never collides with names used elsewhere
+            // on the page.
+            document.addEventListener('DOMContentLoaded', function () {
+                const sliderTrack = document.getElementById('sliderTrack');
+                if (!sliderTrack) return; // this page doesn't have the slider — do nothing
+
+                const sliderViewport = document.querySelector('.slider-viewport');
+                const sliderDotsContainer = document.getElementById('sliderDots');
+                const sliderPrevBtn = document.getElementById('sliderPrev');
+                const sliderNextBtn = document.getElementById('sliderNext');
+
+                if (!sliderViewport || !sliderDotsContainer || !sliderPrevBtn || !sliderNextBtn || sliderTrack.children.length === 0) {
+                    console.warn('Slider markup is incomplete — check that #sliderTrack, .slider-viewport, #sliderDots, #sliderPrev and #sliderNext all exist.');
+                    return;
+                }
+
+                // ----- Build a looping track: [cloneOfLast, S1, S2, ..., S5, cloneOfFirst] -----
+                const realSlides = Array.from(sliderTrack.children);
+                const totalReal = realSlides.length;
+
+                const firstClone = realSlides[0].cloneNode(true);
+                const lastClone = realSlides[totalReal - 1].cloneNode(true);
+                firstClone.classList.add('slide-clone');
+                lastClone.classList.add('slide-clone');
+                firstClone.setAttribute('aria-hidden', 'true');
+                lastClone.setAttribute('aria-hidden', 'true');
+
+                sliderTrack.insertBefore(lastClone, sliderTrack.firstChild);
+                sliderTrack.appendChild(firstClone);
+
+                const sliderSlides = Array.from(sliderTrack.children); // length = totalReal + 2
+                const FIRST_REAL_POS = 1;
+                const LAST_REAL_POS = totalReal;          // position of the real last slide
+                const FIRST_CLONE_POS = sliderSlides.length - 1; // position of the cloned first slide
+                const LAST_CLONE_POS = 0;                  // position of the cloned last slide
+
+                const AUTO_INTERVAL = 4000;
+                const TRANSITION_MS = 650; // a touch longer than the 0.6s CSS transition
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                let position = FIRST_REAL_POS; // index within the extended (cloned) track
+                let isAnimating = false;
+                let autoTimer = null;
+
+                // Dots are built against the real slide count only — clones don't get one
+                realSlides.forEach((_, i) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'slider-dot';
+                    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                    dot.addEventListener('click', () => {
+                        goToRealSlide(i);
+                        restartAutoSlide();
+                    });
+                    sliderDotsContainer.appendChild(dot);
+                });
+                const sliderDots = Array.from(sliderDotsContainer.children);
+
+                function render() {
+                    sliderSlides.forEach((slide, i) => slide.classList.toggle('active', i === position));
+
+                    const realIndex = ((position - FIRST_REAL_POS) % totalReal + totalReal) % totalReal;
+                    sliderDots.forEach((dot, i) => dot.classList.toggle('active', i === realIndex));
+
+                    const viewportWidth = sliderViewport.clientWidth;
+                    const gap = parseFloat(getComputedStyle(sliderTrack).gap) || 0;
+
+                    let distanceToActiveCenter = 0;
+                    for (let i = 0; i < position; i++) {
+                        distanceToActiveCenter += sliderSlides[i].offsetWidth + gap;
+                    }
+                    distanceToActiveCenter += sliderSlides[position].offsetWidth / 2;
+
+                    const offset = distanceToActiveCenter - viewportWidth / 2;
+                    sliderTrack.style.transform = `translateX(-${offset}px)`;
+                }
+
+                // Move to a position. animate=false jumps instantly (used for the
+                // invisible snap-back when crossing onto a clone).
+                function goToPosition(newPosition, animate) {
+                    if (!animate) {
+                        sliderTrack.style.transition = 'none';
+                    }
+                    position = newPosition;
+                    render();
+                    if (!animate) {
+                        void sliderTrack.offsetWidth; // force reflow so the jump applies with no transition
+                        sliderTrack.style.transition = '';
+                    }
+                }
+
+                function move(delta) {
+                    if (isAnimating) return;
+                    isAnimating = true;
+
+                    const newPos = position + delta;
+                    goToPosition(newPos, true);
+
+                    let snapTarget = null;
+                    if (newPos === FIRST_CLONE_POS) snapTarget = FIRST_REAL_POS;
+                    if (newPos === LAST_CLONE_POS) snapTarget = LAST_REAL_POS;
+
+                    setTimeout(() => {
+                        if (snapTarget !== null) {
+                            goToPosition(snapTarget, false); // invisible snap, looks identical to the clone it replaces
+                        }
+                        isAnimating = false;
+                    }, TRANSITION_MS);
+                }
+
+                function nextSlide() {
+                    move(1);
+                }
+
+                function prevSlide() {
+                    move(-1);
+                }
+
+                function goToRealSlide(realIdx) {
+                    if (isAnimating) return;
+                    isAnimating = true;
+                    goToPosition(realIdx + FIRST_REAL_POS, true);
+                    setTimeout(() => { isAnimating = false; }, TRANSITION_MS);
+                }
+
+                function startAutoSlide() {
+                    if (prefersReducedMotion) return; // respect the user's motion preference
+                    autoTimer = setInterval(nextSlide, AUTO_INTERVAL);
+                }
+
+                function stopAutoSlide() {
+                    clearInterval(autoTimer);
+                }
+
+                function restartAutoSlide() {
+                    stopAutoSlide();
+                    startAutoSlide();
+                }
+
+                sliderNextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    restartAutoSlide();
+                });
+
+                sliderPrevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    restartAutoSlide();
+                });
+
+                sliderViewport.addEventListener('mouseenter', stopAutoSlide);
+                sliderViewport.addEventListener('mouseleave', startAutoSlide);
+
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        stopAutoSlide();
+                    } else {
+                        startAutoSlide();
+                    }
+                });
+
+                let touchStartX = 0;
+
+                sliderViewport.addEventListener('touchstart', (e) => {
+                    touchStartX = e.touches[0].clientX;
+                    stopAutoSlide();
+                }, { passive: true });
+
+                sliderViewport.addEventListener('touchend', (e) => {
+                    const touchEndX = e.changedTouches[0].clientX;
+                    const delta = touchEndX - touchStartX;
+
+                    if (delta > 50) {
+                        prevSlide();
+                    } else if (delta < -50) {
+                        nextSlide();
+                    }
+
+                    startAutoSlide();
+                });
+
+                window.addEventListener('resize', render);
+
+                // Init — starts centered on the real first slide, no transition on load
+                goToPosition(FIRST_REAL_POS, false);
+                startAutoSlide();
+            });
+        </script>
+    </body>
+    </html>
