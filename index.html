@@ -306,7 +306,7 @@ img{max-width:100%}
     <button class="arrow" id="prev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
     <article class="slide-content">
       <div class="slide-text"><span class="meta" id="slide-kicker">Plugnet Web Enterprise</span><h3 id="slide-title">Digital experiences<br>built to work.</h3><p id="slide-desc">Websites, ecommerce and practical digital services for growing businesses.</p><a id="slide-link" href="services.html">Explore services</a></div>
-      <div class="slide-art" id="slide-art"><img id="slide-img" src="assets/slider/slide-agency-dashboard.jpg" alt="Preview artwork placeholder"></div>
+      <div class="slide-art" id="slide-art"><img id="slide-img" src="assets/placeholders/slide-agency-dashboard.jpg" alt="Preview artwork placeholder"></div>
     </article>
     <button class="arrow" id="next" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
   </div>
@@ -405,10 +405,10 @@ img{max-width:100%}
 /* What-we-do slider */
 (function(){
   var slides=[
-    {img:'assets/slider/slide-agency-dashboard.jpg',k:'Plugnet Web Enterprise',t:'Digital experiences<br>built to work.',d:'Websites, ecommerce and practical digital services for growing businesses.',href:'services.html',cta:'Explore services'},
-    {img:'assets/slider/slide-beauty-theme.jpg',k:'Plugnet Theme',t:'Designs made<br>ready for the web.',d:'Approved designs brought to life on Shopify, WordPress and WooCommerce.',href:'themes.html',cta:'Explore Plugnet Theme'},
+    {img:'assets/placeholders/slide-agency-dashboard.jpg',k:'Plugnet Web Enterprise',t:'Digital experiences<br>built to work.',d:'Websites, ecommerce and practical digital services for growing businesses.',href:'services.html',cta:'Explore services'},
+    {img:'assets/placeholders/slide-beauty-theme.jpg',k:'Plugnet Theme',t:'Designs made<br>ready for the web.',d:'Approved designs brought to life on Shopify, WordPress and WooCommerce.',href:'themes.html',cta:'Explore Plugnet Theme'},
     {img:'assets/products/flowbase-login.png',k:'Software products',t:'Tools for the<br>systems people use.',d:'Flowbase, PulseNet and Academia — products in progress for business, networking and education.',href:'products.html',cta:'Explore products'},
-    {img:'assets/slider/slide-homegoods-theme.jpg',k:'Plugnet Theme',t:'Platform themes<br>built around your work.',d:'Implementation capability for Shopify, with more platform themes planned.',href:'themes.html',cta:'Explore Plugnet Theme'}
+    {img:'assets/placeholders/slide-homegoods-theme.jpg',k:'Plugnet Theme',t:'Platform themes<br>built around your work.',d:'Implementation capability for Shopify, with more platform themes planned.',href:'themes.html',cta:'Explore Plugnet Theme'}
   ];
   var si=0,dots=document.getElementById('slide-dots');
   slides.forEach(function(_,n){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(n+1));b.onclick=function(){show(n)};dots.appendChild(b)});
