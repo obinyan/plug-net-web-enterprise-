@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fvelora\u002Fproduct\u002F[id]","\u002Fvelora\u002Fshop\u002F[cat]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
