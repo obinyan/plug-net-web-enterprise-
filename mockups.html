@@ -1,789 +1,150 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mockup Designs — Plugnet Web Enterprise</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* =========================================================
-       PLUGNET — MOCKUP DESIGNS PAGE
-       1 Base · 2 Ticker · 3 Navigation · 4 Mockup collection
-       5 Mockup details · 6 Footer · 7 Responsive
-       ========================================================= */
-
-    /* ---------- 1. BASE ---------- */
-    :root {
-      --bg: #070707;
-      --fg: #f4f4f4;
-      --muted: #c4c4c4;
-      --max: 1200px;
-      --ticker-h: 48px;
-      --nav-h: 82px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      padding-top: calc(var(--ticker-h) + var(--nav-h));
-      background: var(--bg);
-      color: var(--fg);
-      font-family: 'DM Sans', Arial, sans-serif;
-    }
-
-    .wrap {
-      width: min(var(--max), calc(100% - 72px));
-      margin-inline: auto;
-    }
-
-    .meta {
-      color: var(--muted);
-      font: 10px 'DM Mono', monospace;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border: 1px solid #777;
-      border-radius: 40px;
-      background: transparent;
-      color: #eee;
-      font: 12px Inter, Arial, sans-serif;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s, color .2s;
-    }
-
-    .cta:hover {
-      background: #f4f4f4;
-      color: #080808;
-    }
-
-    /* ---------- 2. TOP TICKER ---------- */
-    .top {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 1001;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: var(--ticker-h);
-      overflow: hidden;
-      border-bottom: 1px solid #282828;
-      background: var(--bg);
-    }
-
-    .ticker {
-      position: relative;
-      width: 260px;
-      height: 18px;
-    }
-
-    .ticker span {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ccc;
-      font: 10px 'DM Mono', monospace;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      opacity: 0;
-      animation: tick 15s infinite;
-    }
-
-    .ticker span:nth-child(2) { animation-delay: 3s; }
-    .ticker span:nth-child(3) { animation-delay: 6s; }
-    .ticker span:nth-child(4) { animation-delay: 9s; }
-    .ticker span:nth-child(5) { animation-delay: 12s; }
-
-    @keyframes tick {
-      0%, 18% { opacity: 1; transform: translateY(0); }
-      20%, 100% { opacity: 0; transform: translateY(-8px); }
-    }
-
-    /* ---------- 3. NAVIGATION ---------- */
-    .nav {
-      position: fixed;
-      top: var(--ticker-h);
-      left: 50%;
-      z-index: 1000;
-      display: grid;
-      grid-template-columns: minmax(145px, 1fr) auto minmax(180px, 1fr);
-      align-items: center;
-      column-gap: 38px;
-      width: min(var(--max), calc(100% - 72px));
-      height: var(--nav-h);
-      padding: 0 24px;
-      transform: translateX(-50%);
-      border-bottom: 1px solid #ffffff20;
-      border-radius: 0 0 25px 25px;
-      background: var(--bg);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      width: 190px;
-      height: 54px;
-    }
-
-    .logo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: left center;
-    }
-
-    .links {
-      display: flex;
-      gap: 24px;
-      padding: 12px 22px;
-      border: 1px solid #555;
-      border-radius: 40px;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .links a {
-      color: #eee;
-      text-decoration: none;
-    }
-
-    .links a:hover { color: #aaa; }
-
-    .links a[aria-current="page"] {
-      text-decoration: underline;
-      text-underline-offset: 5px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      justify-self: end;
-      gap: 12px;
-    }
-
-    .menu-toggle {
-      display: none;
-      place-content: center;
-      gap: 4px;
-      width: 46px;
-      height: 46px;
-      padding: 8px;
-      border: 1px solid #777;
-      border-radius: 50%;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .menu-toggle span {
-      display: block;
-      width: 20px;
-      height: 1px;
-      background: var(--fg);
-      transition: transform .2s, opacity .2s;
-    }
-
-    .nav.menu-open .menu-toggle span:first-child {
-      transform: translateY(5px) rotate(45deg);
-    }
-
-    .nav.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
-
-    .nav.menu-open .menu-toggle span:last-child {
-      transform: translateY(-5px) rotate(-45deg);
-    }
-
-    /* ---------- 4. MOCKUP COLLECTION ---------- */
-    .intro { padding: 82px 0 42px; }
-
-    .intro h1 {
-      margin: 16px 0 18px;
-      font: 600 clamp(48px, 8vw, 92px)/.95 'Space Grotesk', sans-serif;
-      letter-spacing: -.07em;
-    }
-
-    .intro p {
-      max-width: 620px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .collection-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      padding: 18px 0 150px;
-    }
-
-    .collection-card {
-      display: block;
-      min-width: 0;
-      overflow: hidden;
-      border-radius: 9px;
-      background: #efefef;
-      color: #111;
-    }
-
-    .collection-image {
-      height: 375px;
-      overflow: hidden;
-      background: #131722;
-    }
-
-    .collection-image img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .collection-copy {
-      padding: 22px 24px 26px;
-      color: #111;
-    }
-
-    .collection-copy .meta { color: #404854; }
-
-    .collection-copy h2 {
-      margin: 7px 0;
-      color: #111;
-      font: 500 24px 'Space Grotesk', sans-serif;
-      letter-spacing: -.04em;
-    }
-
-    .collection-copy p {
-      max-width: 570px;
-      margin: 0 0 15px;
-      color: #1b2430;
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.65;
-    }
-
-    .more {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 8px;
-      padding: 10px 14px;
-      border: 1px solid #080808;
-      border-radius: 30px;
-      background: #080808;
-      color: #fff;
-      font: 600 14px Inter, Arial, sans-serif;
-      cursor: pointer;
-      transition: background .2s, color .2s;
-    }
-
-    .more:hover {
-      background: #292929;
-      border-color: #292929;
-    }
-
-    /* ---------- 5. MOCKUP DETAILS ---------- */
-    .detail-dialog {
-      width: min(900px, calc(100% - 32px));
-      max-height: min(88vh, 900px);
-      padding: 0;
-      border: 1px solid #4a4a4a;
-      background: #101010;
-      color: #f5f5f5;
-      box-shadow: 0 24px 90px #000b;
-    }
-
-    .detail-dialog::backdrop { background: #000b; }
-
-    .detail-dialog-head {
-      display: flex;
-      justify-content: flex-end;
-      padding: 12px 16px 0;
-    }
-
-    .dialog-close,
-    .dialog-actions a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 10px 16px;
-      border: 1px solid #777;
-      border-radius: 24px;
-      background: transparent;
-      color: #f5f5f5;
-      font: 13px Inter, Arial, sans-serif;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .dialog-close:hover,
-    .dialog-actions a:hover {
-      background: #f5f5f5;
-      color: #080808;
-    }
-
-    .detail-dialog-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 420px;
-    }
-
-    .detail-dialog-inner img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 420px;
-      object-fit: cover;
-      background: #151515;
-    }
-
-    .detail-dialog-copy {
-      align-self: center;
-      padding: 32px;
-    }
-
-    .detail-dialog-copy h2 {
-      margin: 10px 0 16px;
-      font: 500 clamp(28px, 4vw, 42px)/1.05 'Space Grotesk', sans-serif;
-      letter-spacing: -.04em;
-    }
-
-    .detail-dialog-copy p {
-      color: #d0d0d0;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .detail-dialog-copy .meta { color: #c9c9c9; }
-
-    .dialog-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    /* ---------- 6. FOOTER ---------- */
-    .footer-cta {
-      padding: 72px 0 68px;
-      border-top: 1px solid #222;
-      text-align: center;
-    }
-
-    .footer-cta .wrap { width: min(920px, calc(100% - 72px)); }
-
-    .footer-cta h2 {
-      margin: 0;
-      color: #f5f5f5;
-      font: 400 clamp(38px, 5vw, 54px)/1.08 Georgia, 'Times New Roman', serif;
-      letter-spacing: -.045em;
-    }
-
-    .footer-cta p {
-      margin: 22px 0 30px;
-      color: #b9b9b9;
-      font: 16px Inter, Arial, sans-serif;
-    }
-
-    .footer {
-      min-height: 92px;
-      border-top: 1px solid #292929;
-      color: #c4c4c4;
-      font-size: 13px;
-    }
-
-    .footer .wrap {
-      display: flex;
-      min-height: 92px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .footer-links,
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 18px;
-    }
-
-    .footer a {
-      color: #eee;
-      text-decoration: none;
-    }
-
-    .footer a:hover { text-decoration: underline; }
-
-    .back-top {
-      position: fixed;
-      right: 24px;
-      bottom: 22px;
-      z-index: 900;
-      display: grid;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border: 1px solid #777;
-      border-radius: 50%;
-      background: #080808;
-      color: var(--fg);
-      font: 22px/1 Arial, sans-serif;
-      text-decoration: none;
-      transition: background .2s, color .2s, transform .2s;
-    }
-
-    .back-top:hover {
-      transform: translateY(-3px);
-      background: #f4f4f4;
-      color: #080808;
-    }
-
-    /* ---------- 7. RESPONSIVE ---------- */
-    @media (max-width: 1280px) {
-      :root {
-        --ticker-h: 42px;
-        --nav-h: 84px;
-      }
-
-      .nav {
-        left: 0;
-        width: 100%;
-        padding: 0 18px;
-        transform: none;
-        grid-template-columns: minmax(110px, 1fr) auto;
-        column-gap: 12px;
-        border-radius: 0;
-      }
-
-      .logo {
-        width: 180px;
-        height: 54px;
-      }
-
-      .menu-toggle { display: grid; }
-
-      .links {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 8px 20px 16px;
-        border: 1px solid #333;
-        border-top: 0;
-        border-radius: 0;
-        background: var(--bg);
-        box-shadow: 0 18px 32px #0009;
-      }
-
-      .nav.menu-open .links { display: flex; }
-
-      .links a {
-        display: block;
-        padding: 12px 3px;
-        border-bottom: 1px solid #222;
-        font-size: 13px;
-      }
-
-      .links a:last-child { border-bottom: 0; }
-    }
-
-    @media (max-width: 760px) {
-      .wrap { width: calc(100% - 34px); }
-      .intro { padding: 60px 0 28px; }
-      .intro h1 { font-size: clamp(48px, 13vw, 68px); }
-      .intro p { font-size: 14px; }
-
-      .collection-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding-bottom: 72px;
-      }
-
-      .collection-image { height: 260px; }
-      .collection-copy { padding: 18px 18px 22px; }
-      .collection-copy h2 { font-size: 22px; }
-
-      .detail-dialog-inner { grid-template-columns: 1fr; }
-
-      .detail-dialog-inner img {
-        height: 240px;
-        min-height: 240px;
-      }
-
-      .detail-dialog-copy { padding: 24px; }
-      .footer-cta { padding: 58px 0; }
-      .footer-cta .wrap { width: calc(100% - 36px); }
-      .footer-cta h2 { font-size: 38px; }
-
-      .footer-cta p {
-        font-size: 14px;
-        line-height: 1.5;
-      }
-
-      .footer .wrap {
-        min-height: 0;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-        padding: 20px 0;
-      }
-
-      .back-top {
-        right: 12px;
-        bottom: 12px;
-        width: 42px;
-        height: 42px;
-      }
-    }
-
-    @media (max-width: 390px) {
-      .nav { padding-inline: 14px; }
-      .logo { width: 150px; height: 48px; }
-      .nav-actions { gap: 8px; }
-      .cta { padding: 10px 12px; font-size: 11px; }
-      .menu-toggle { width: 42px; height: 42px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .ticker span { animation: none; }
-      .ticker span:first-child { opacity: 1; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mockup Designs · Plugnet Web Enterprise</title>
+<meta name="description" content="Mockup designs from Plugnet Web Enterprise: visual starting points for fashion, professional services, hospitality and mobile projects.">
+<meta name="theme-color" content="#070927">
+<meta property="og:title" content="Mockup Designs · Plugnet Web Enterprise">
+<meta property="og:description" content="Mockup designs from Plugnet Web Enterprise: visual starting points for fashion, professional services, hospitality and mobile projects.">
+<meta property="og:image" content="https://plugnetwebenterprise.com.ng/assets/home/product-flowbase.jpg">
+<meta property="og:url" content="https://plugnetwebenterprise.com.ng/mockups.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/plugnet.css">
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="pn-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span><span class="g5"></span><span class="g6"></span></div>
+<div class="pn-glow alt" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span><span class="g5"></span><span class="g6"></span></div>
 
-<body id="page-top">
-  <div class="top">
-    <div class="ticker" aria-label="Digital experiences, products, technology">
-      <span>Digital experiences</span>
-      <span>Products</span>
-      <span>Technology</span>
-      <span>Digital experiences</span>
-      <span>Products</span>
-    </div>
-  </div>
-
-  <nav class="nav" aria-label="Main navigation">
-    <a class="logo" href="index.html" aria-label="Plugnet home">
-      <img src="plugnet%202%20logo%20white%202.png" alt="Plugnet Web Enterprise">
-    </a>
-
-    <div class="links" id="site-links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="products.html">Products</a>
-      <a href="themes.html">Theme Designs</a>
-      <a href="mockups.html" aria-current="page">Mockup Designs</a>
-      <a href="insights.html">Insights</a>
-    </div>
-
-    <div class="nav-actions">
-      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-links">
-        <span></span><span></span><span></span>
-      </button>
-      <a class="cta" href="contact.html">Start a project</a>
-    </div>
-  </nav>
-
-  <main>
-    <header class="intro wrap">
-      <h1>Mockup Designs</h1>
-      <p>Choose a visual direction when you know what your business needs but want help deciding how it should look.</p>
-    </header>
-
-    <section class="section wrap" aria-label="Plugnet mockup designs">
-      <div class="collection-grid">
-        <article class="collection-card"
-          data-title="Fashion storefront"
-          data-kicker="Fashion"
-          data-description="A visual starting point for a fashion or lifestyle business, with space for campaign imagery and featured products. This preview image is a replaceable placeholder."
-          data-image="assets/placeholders/mockup-fashion.svg">
-          <div class="collection-image">
-            <img src="assets/placeholders/mockup-fashion.svg" alt="Fashion storefront preview placeholder" loading="lazy">
-          </div>
-          <div class="collection-copy">
-            <span class="meta">Fashion</span>
-            <h2>Fashion storefront</h2>
-            <p>A visual starting point for a fashion or lifestyle business, with space for campaign imagery and featured products. This preview image is a replaceable placeholder.</p>
-            <button class="more" type="button" data-detail-open>Choose this design</button>
-          </div>
-        </article>
-
-        <article class="collection-card"
-          data-title="Professional services"
-          data-kicker="Professional services"
-          data-description="An elegant concept for firms, consultants and specialists, structured around services, credibility and direct enquiries. This preview image is a replaceable placeholder."
-          data-image="assets/placeholders/mockup-services.svg">
-          <div class="collection-image">
-            <img src="assets/placeholders/mockup-services.svg" alt="Professional services preview placeholder" loading="lazy">
-          </div>
-          <div class="collection-copy">
-            <span class="meta">Professional services</span>
-            <h2>Professional services</h2>
-            <p>An elegant concept for firms, consultants and specialists, structured around services, credibility and direct enquiries. This preview image is a replaceable placeholder.</p>
-            <button class="more" type="button" data-detail-open>Choose this design</button>
-          </div>
-        </article>
-
-        <article class="collection-card"
-          data-title="Food and hospitality"
-          data-kicker="Hospitality"
-          data-description="A visual direction for restaurants, cafes and food brands, designed to foreground the menu and the visit experience. This preview image is a replaceable placeholder."
-          data-image="assets/placeholders/mockup-hospitality.svg">
-          <div class="collection-image">
-            <img src="assets/placeholders/mockup-hospitality.svg" alt="Food and hospitality preview placeholder" loading="lazy">
-          </div>
-          <div class="collection-copy">
-            <span class="meta">Hospitality</span>
-            <h2>Food and hospitality</h2>
-            <p>A visual direction for restaurants, cafes and food brands, designed to foreground the menu and the visit experience. This preview image is a replaceable placeholder.</p>
-            <button class="more" type="button" data-detail-open>Choose this design</button>
-          </div>
-        </article>
-
-        <article class="collection-card"
-          data-title="Mobile experience"
-          data-kicker="Mobile product"
-          data-description="A product interface concept for a mobile-first service. This preview image is a replaceable placeholder."
-          data-image="assets/placeholders/mockup-mobile.svg">
-          <div class="collection-image">
-            <img src="assets/placeholders/mockup-mobile.svg" alt="Mobile experience preview placeholder" loading="lazy">
-          </div>
-          <div class="collection-copy">
-            <span class="meta">Mobile product</span>
-            <h2>Mobile experience</h2>
-            <p>A product interface concept for a mobile-first service. This preview image is a replaceable placeholder.</p>
-            <button class="more" type="button" data-detail-open>Choose this design</button>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <dialog class="detail-dialog" id="detail-dialog" aria-label="Mockup details">
-    <div class="detail-dialog-head">
-      <button class="dialog-close" type="button" data-dialog-close aria-label="Close mockup details">Close ×</button>
-    </div>
-    <div class="detail-dialog-inner">
-      <img src="" alt="">
-      <div class="detail-dialog-copy">
-        <span class="meta"></span>
-        <h2></h2>
-        <p class="description"></p>
-        <div class="dialog-actions">
-          <a href="contact.html">Ask us about this ↗</a>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <section class="footer-cta">
-    <div class="wrap">
-      <h2>Let’s Bring Your Vision Online.</h2>
-      <p>Tell us what you’re building, improving or trying to solve.</p>
-      <a class="cta" href="contact.html">Start a project</a>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="wrap">
-      <span>Plugnet Web Enterprise · © 2026</span>
-
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="about.html">About</a>
+<header class="pn-header">
+  <div class="wrap">
+    <nav class="pn-nav glass" aria-label="Main">
+      <a class="pn-brand" href="index.html" aria-label="Plugnet home"><img src="assets/site/plugnet-logo.png" alt="" width="34" height="37"><span>PLUGNET</span></a>
+      <div class="pn-links" id="site-links">
+        <a href="index.html">Home</a>
         <a href="services.html">Services</a>
         <a href="work.html">Work</a>
+        <a href="about.html">About</a>
         <a href="products.html">Products</a>
         <a href="themes.html">Theme Designs</a>
         <a href="mockups.html" aria-current="page">Mockup Designs</a>
         <a href="insights.html">Insights</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+      </div>
+      <div class="pn-actions">
+        <a class="btn btn-sm pn-signin" href="products.html#account">Sign in</a>
+        <a class="btn btn-sm btn-primary pn-start" href="contact.html">Start a project</a>
+        <button class="pn-menu-btn" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Open menu">
+          <svg class="open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
 
-      <nav class="social-links" aria-label="Follow Plugnet">
-        <a href="https://www.tiktok.com/@plugnetstudio" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a href="https://www.threads.com/@_plug_net" target="_blank" rel="noopener noreferrer">Threads</a>
-        <a href="https://www.facebook.com/592444473955215" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.instagram.com/_plug_net/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </nav>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="row">
+        <div class="copy">
+          <p class="kicker">Mockup Designs</p>
+          <h1>Start with a look you love.</h1>
+          <p class="lead">Choose a visual direction when you know what your business needs but want help deciding how it should look.</p>
+          <div class="buttons"><a class="btn btn-primary" href="#mockups">Browse the mockups</a><a class="btn btn-glass" href="contact.html">Start a custom project</a></div>
+        </div>
+        <div class="art">
+          <div class="art-phones">
+            <div class="card p1 bob1"><img src="assets/home/mockup-fashion.jpg" alt="Rose-Mart fashion storefront mockup" width="676" height="503"></div>
+            <div class="card p2 bob2"><img src="assets/home/mockup-services.jpg" alt="Law firm website mockup" width="337" height="638"></div>
+            <div class="card p3 bob2"><img src="assets/home/mockup-mobile.jpg" alt="Meditation app mockup" width="735" height="734"></div>
+          </div>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
 
-  <a class="back-top" href="#page-top" aria-label="Back to top" title="Back to top">↑</a>
+  <section class="section" id="mockups">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="titles"><h2 class="section-title">The mockups</h2><p class="section-sub">Tap a design to see it larger and choose it.</p></div>
+      </div>
+      <div class="grid-mockups">
+        <button class="theme glass lift t-rose" type="button" data-detail data-image="assets/home/mockup-fashion.jpg" data-alt="Rose-Mart fashion storefront mockup" data-kicker="Fashion" data-title="Fashion storefront" data-description="A visual starting point for a fashion or lifestyle business, with space for campaign imagery and featured products.">
+          <span class="pic"><img src="assets/home/mockup-fashion.jpg" alt="Rose-Mart fashion storefront mockup" width="676" height="503" loading="lazy"></span>
+          <span class="body"><span class="type">Fashion</span><strong>Fashion storefront</strong><span class="p">A visual starting point for a fashion or lifestyle business, with space for campaign imagery and featured products.</span><span class="link">Choose this design <span aria-hidden="true">→</span></span></span>
+        </button>
+        <button class="theme glass lift t-indigo" type="button" data-detail data-image="assets/home/mockup-services.jpg" data-alt="Law firm website mockup" data-kicker="Professional services" data-title="Professional services" data-description="An elegant concept for firms, consultants and specialists, structured around services, credibility and direct enquiries.">
+          <span class="pic"><img src="assets/home/mockup-services.jpg" alt="Law firm website mockup" width="337" height="638" loading="lazy"></span>
+          <span class="body"><span class="type">Professional services</span><strong>Professional services</strong><span class="p">An elegant concept for firms, consultants and specialists, structured around services, credibility and direct enquiries.</span><span class="link">Choose this design <span aria-hidden="true">→</span></span></span>
+        </button>
+        <button class="theme glass lift t-teal" type="button" data-detail data-image="assets/home/mockup-hospitality.jpg" data-alt="Waakame restaurant menu mockup" data-kicker="Hospitality" data-title="Food and hospitality" data-description="A visual direction for restaurants, cafes and food brands, designed to put the menu and the visit experience first.">
+          <span class="pic"><img src="assets/home/mockup-hospitality.jpg" alt="Waakame restaurant menu mockup" width="626" height="626" loading="lazy"></span>
+          <span class="body"><span class="type">Hospitality</span><strong>Food and hospitality</strong><span class="p">A visual direction for restaurants, cafes and food brands, designed to put the menu and the visit experience first.</span><span class="link">Choose this design <span aria-hidden="true">→</span></span></span>
+        </button>
+        <button class="theme glass lift t-violet" type="button" data-detail data-image="assets/home/mockup-mobile.jpg" data-alt="Meditation mobile app mockup" data-kicker="Mobile product" data-title="Mobile experience" data-description="A product interface concept for a mobile-first service.">
+          <span class="pic"><img src="assets/home/mockup-mobile.jpg" alt="Meditation mobile app mockup" width="735" height="734" loading="lazy"></span>
+          <span class="body"><span class="type">Mobile product</span><strong>Mobile experience</strong><span class="p">A product interface concept for a mobile-first service.</span><span class="link">Choose this design <span aria-hidden="true">→</span></span></span>
+        </button>
+      </div>
+    </div>
+  </section>
 
-  <script>
-    /* Mobile navigation */
-    (function () {
-      var nav = document.querySelector('.nav');
-      var button = nav.querySelector('.menu-toggle');
+  <section class="section" id="difference">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="titles"><h2 class="section-title">Mockup or theme?</h2><p class="section-sub">Two ways to start, depending on how much you want made for you.</p></div>
+      </div>
+      <div class="compare">
+        <a class="item glass lift t-violet" href="#mockups"><strong>Mockup designs</strong><p>A visual starting point for a custom project. We take the look you choose and design your website around your business.</p><span class="link">You're here</span></a>
+        <a class="item glass lift t-purple" href="themes.html"><strong>Theme designs</strong><p>Designs ready to become a working store on Shopify, WordPress or WooCommerce, adapted to your brand.</p><span class="link">Browse theme designs <span aria-hidden="true">→</span></span></a>
+      </div>
+    </div>
+  </section>
 
-      function setMenuOpen(open) {
-        nav.classList.toggle('menu-open', open);
-        button.setAttribute('aria-expanded', String(open));
-        button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      }
+  <dialog class="pn-dialog" id="detail" aria-labelledby="detail-title">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <img src="assets/home/mockup-fashion.jpg" alt="" width="676" height="503">
+    <div class="body">
+      <span class="type"></span>
+      <h2 id="detail-title"></h2>
+      <p></p>
+      <div class="actions"><a class="btn btn-primary" href="contact.html">Choose this design</a><a class="btn btn-glass" href="themes.html">See theme designs</a></div>
+    </div>
+  </dialog>
 
-      button.addEventListener('click', function () {
-        setMenuOpen(!nav.classList.contains('menu-open'));
-      });
+  <!-- Closing banner -->
+  <section class="section closing-section" id="contact">
+    <div class="wrap">
+      <div class="closing">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(190,180,255,.28)" stroke-width="1"><line x1="396" y1="83" x2="546" y2="146"/><line x1="396" y1="83" x2="215" y2="69"/><line x1="775" y1="50" x2="655" y2="46"/><line x1="775" y1="50" x2="761" y2="176"/><line x1="642" y1="174" x2="689" y2="187"/><line x1="642" y1="174" x2="693" y2="212"/><line x1="87" y1="233" x2="113" y2="209"/><line x1="87" y1="233" x2="63" y2="202"/><line x1="63" y1="202" x2="46" y2="214"/><line x1="101" y1="58" x2="89" y2="107"/><line x1="101" y1="58" x2="164" y2="114"/><line x1="512" y1="367" x2="505" y2="338"/><line x1="512" y1="367" x2="474" y2="386"/><line x1="164" y1="114" x2="170" y2="124"/><line x1="164" y1="114" x2="187" y2="69"/><line x1="748" y1="418" x2="771" y2="437"/><line x1="748" y1="418" x2="657" y2="391"/><line x1="689" y1="187" x2="693" y2="212"/><line x1="1152" y1="40" x2="1157" y2="70"/><line x1="1152" y1="40" x2="1036" y2="152"/><line x1="1016" y1="142" x2="1036" y2="152"/><line x1="1016" y1="142" x2="973" y2="140"/><line x1="187" y1="69" x2="215" y2="69"/><line x1="378" y1="363" x2="384" y2="266"/><line x1="378" y1="363" x2="474" y2="386"/><line x1="230" y1="264" x2="196" y2="225"/><line x1="230" y1="264" x2="303" y2="261"/><line x1="761" y1="176" x2="809" y2="200"/><line x1="761" y1="176" x2="689" y2="187"/><line x1="655" y1="46" x2="642" y2="174"/><line x1="89" y1="107" x2="164" y2="114"/><line x1="809" y1="200" x2="827" y2="270"/><line x1="384" y1="266" x2="303" y2="261"/><line x1="384" y1="266" x2="468" y2="301"/><line x1="546" y1="146" x2="642" y2="174"/><line x1="546" y1="146" x2="655" y2="46"/><line x1="941" y1="314" x2="907" y2="261"/><line x1="941" y1="314" x2="994" y2="417"/><line x1="629" y1="388" x2="657" y2="391"/><line x1="629" y1="388" x2="570" y2="299"/><line x1="866" y1="141" x2="809" y2="200"/><line x1="866" y1="141" x2="973" y2="140"/><line x1="1157" y1="70" x2="1036" y2="152"/><line x1="505" y1="338" x2="468" y2="301"/><line x1="196" y1="225" x2="113" y2="209"/><line x1="65" y1="301" x2="90" y2="315"/><line x1="65" y1="301" x2="88" y2="343"/><line x1="907" y1="261" x2="827" y2="270"/><line x1="1036" y1="152" x2="973" y2="140"/><line x1="994" y1="417" x2="907" y2="261"/><line x1="570" y1="299" x2="505" y2="338"/><line x1="570" y1="299" x2="512" y2="367"/><line x1="90" y1="315" x2="88" y2="343"/><line x1="771" y1="437" x2="657" y2="391"/><line x1="468" y1="301" x2="512" y2="367"/><line x1="46" y1="214" x2="87" y2="233"/><line x1="215" y1="69" x2="164" y2="114"/><line x1="170" y1="124" x2="187" y2="69"/><line x1="474" y1="386" x2="505" y2="338"/><line x1="113" y1="209" x2="63" y2="202"/></g><g fill="#e6e2ff"><circle class="tw tw0" cx="396" cy="83" r="3.2"/><circle class="tw tw1" cx="775" cy="50" r="2.4"/><circle class="tw tw2" cx="642" cy="174" r="3.2"/><circle class="tw tw0" cx="87" cy="233" r="2.4"/><circle class="tw tw1" cx="63" cy="202" r="3.2"/><circle class="tw tw2" cx="101" cy="58" r="2"/><circle class="tw tw0" cx="512" cy="367" r="2"/><circle class="tw tw1" cx="164" cy="114" r="1.6"/><circle class="tw tw2" cx="748" cy="418" r="2"/><circle class="tw tw0" cx="689" cy="187" r="2"/><circle class="tw tw1" cx="1152" cy="40" r="2"/><circle class="tw tw2" cx="1016" cy="142" r="2"/><circle class="tw tw0" cx="187" cy="69" r="1.6"/><circle class="tw tw1" cx="378" cy="363" r="3.2"/><circle class="tw tw2" cx="230" cy="264" r="2"/><circle class="tw tw0" cx="761" cy="176" r="2.4"/><circle class="tw tw1" cx="655" cy="46" r="2.4"/><circle class="tw tw2" cx="89" cy="107" r="1.6"/><circle class="tw tw0" cx="809" cy="200" r="2"/><circle class="tw tw1" cx="384" cy="266" r="3.2"/><circle class="tw tw2" cx="546" cy="146" r="2.4"/><circle class="tw tw0" cx="941" cy="314" r="2.4"/><circle class="tw tw1" cx="303" cy="261" r="2"/><circle class="tw tw2" cx="629" cy="388" r="1.6"/><circle class="tw tw0" cx="866" cy="141" r="3.2"/><circle class="tw tw1" cx="1157" cy="70" r="3.2"/><circle class="tw tw2" cx="505" cy="338" r="3.2"/><circle class="tw tw0" cx="196" cy="225" r="3.2"/><circle class="tw tw1" cx="65" cy="301" r="3.2"/><circle class="tw tw2" cx="907" cy="261" r="1.6"/><circle class="tw tw0" cx="1036" cy="152" r="3.2"/><circle class="tw tw1" cx="827" cy="270" r="3.2"/><circle class="tw tw2" cx="693" cy="212" r="1.6"/><circle class="tw tw0" cx="994" cy="417" r="2"/><circle class="tw tw1" cx="570" cy="299" r="1.6"/><circle class="tw tw2" cx="90" cy="315" r="2"/><circle class="tw tw0" cx="771" cy="437" r="3.2"/><circle class="tw tw1" cx="973" cy="140" r="2"/><circle class="tw tw2" cx="468" cy="301" r="1.6"/><circle class="tw tw0" cx="46" cy="214" r="2.4"/><circle class="tw tw1" cx="215" cy="69" r="1.6"/><circle class="tw tw2" cx="88" cy="343" r="1.6"/><circle class="tw tw0" cx="170" cy="124" r="1.6"/><circle class="tw tw1" cx="474" cy="386" r="2"/><circle class="tw tw2" cx="113" cy="209" r="1.6"/><circle class="tw tw0" cx="657" cy="391" r="2.4"/></g></svg>
+        <div class="inner">
+          <h2>Let's bring your vision online.</h2>
+          <p>Tell us what you're building, improving or trying to solve.</p>
+          <a class="btn btn-white" href="contact.html">Start a project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-      nav.querySelectorAll('.links a').forEach(function (link) {
-        link.addEventListener('click', function () { setMenuOpen(false); });
-      });
-    })();
+<footer class="pn-footer">
+  <div class="wrap">
+    <div class="copy"><img src="assets/site/plugnet-logo.png" alt="" width="26" height="28"><span>Plugnet Web Enterprise · © <span data-year>2026</span></span></div>
+    <nav aria-label="Footer">
+      <a href="about.html">About</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="products.html">Products</a><a href="themes.html">Theme Designs</a><a href="mockups.html">Mockup Designs</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.tiktok.com/@plugnetstudio" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.threads.com/@_plug_net" target="_blank" rel="noopener noreferrer">Threads</a><a href="https://www.facebook.com/592444473955215" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/_plug_net/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </div>
+</footer>
 
-    /* Mockup details dialog */
-    (function () {
-      var dialog = document.getElementById('detail-dialog');
-      var image = dialog.querySelector('img');
-
-      document.querySelectorAll('[data-detail-open]').forEach(function (button) {
-        button.addEventListener('click', function () {
-          var card = button.closest('.collection-card');
-
-          image.src = card.dataset.image;
-          image.alt = card.dataset.title + ' preview';
-          dialog.querySelector('.meta').textContent = card.dataset.kicker;
-          dialog.querySelector('h2').textContent = card.dataset.title;
-          dialog.querySelector('.description').textContent = card.dataset.description;
-
-          dialog.showModal();
-        });
-      });
-
-      dialog.querySelector('[data-dialog-close]').addEventListener('click', function () {
-        dialog.close();
-      });
-
-      dialog.addEventListener('click', function (event) {
-        if (event.target === dialog) dialog.close();
-      });
-    })();
-  </script>
+<script src="assets/site/plugnet.js" defer></script>
 </body>
 </html>

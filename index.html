@@ -3,457 +3,353 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Plugnet Web Enterprise</title>
+<title>Plugnet Web Enterprise · Websites, ecommerce and business software</title>
+<meta name="description" content="Plugnet Web Enterprise builds websites, ecommerce stores and Plugnet Theme designs, and makes Flowbase, PulseNet and A-set: software for businesses, hotspots and schools.">
+<meta name="theme-color" content="#070927">
+<meta property="og:title" content="Plugnet Web Enterprise">
+<meta property="og:description" content="Digital experiences, built to work. Websites, ecommerce, Plugnet Theme, Flowbase, PulseNet, A-set and Plug AI.">
+<meta property="og:image" content="https://plugnetwebenterprise.com.ng/assets/home/product-flowbase.jpg">
+<meta property="og:url" content="https://plugnetwebenterprise.com.ng/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* =========================================================
-   PLUGNET HOME PAGE STYLES
-   Sections: 1 Base · 2 Ticker · 3 Nav · 4 Hero · 5 Services
-   6 What we do + Insights · 7 Work · 8 Products · 9 About
-   10 Contact · 11 Footer · 12 Dialog · 13 Responsive
-   ========================================================= */
-
-/* ---------- 1. BASE ---------- */
-:root{
-  --bg:#050505; --fg:#f5f5f5; --muted:#c4c4c4; --line:#292929; --max:1200px;
-  --ticker-h:48px; --nav-h:82px;
-  --gap-work:20px;          /* gap between Our Work cards */
-  --insights-gap:92px;      /* space above "Learn something useful" */
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;padding-top:var(--ticker-h);background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif}
-img{max-width:100%}
-.wrap{width:min(var(--max),calc(100% - 72px));margin:auto}
-.meta{font:10px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.section{padding:92px 0}
-.section-title{text-align:center;font:500 clamp(32px,4.5vw,54px)/1 Inter,sans-serif;letter-spacing:-.055em;margin:0}
-.intro{max-width:720px;text-align:center;color:var(--muted);font-size:15px;line-height:1.7;margin:18px auto 44px}
-.section-link,.viewall{display:inline-flex;align-items:center;gap:.45em;color:#eee;text-decoration:none;font-size:12px;line-height:1.2;border-bottom:1px solid #777;padding-bottom:7px}
-.section-link{margin-top:24px}
-
-/* ---------- 2. TOP TICKER ---------- */
-.top{position:fixed;top:0;left:0;right:0;z-index:1001;height:var(--ticker-h);background:#070707;border-bottom:1px solid #282828;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ticker{position:relative;width:260px;height:18px}
-.ticker span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;animation:tick 15s infinite;font:10px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#ccc}
-.ticker span:nth-child(2){animation-delay:3s}
-.ticker span:nth-child(3){animation-delay:6s}
-.ticker span:nth-child(4){animation-delay:9s}
-.ticker span:nth-child(5){animation-delay:12s}
-@keyframes tick{0%,18%{opacity:1;transform:translateY(0)}20%,100%{opacity:0;transform:translateY(-8px)}}
-
-/* ---------- 3. NAVIGATION ---------- */
-/* Transparent over the hero video; turns black after scrolling (.scrolled added by JS) */
-.nav{position:fixed;top:var(--ticker-h);left:50%;transform:translateX(-50%);z-index:1000;width:min(var(--max),calc(100% - 72px));height:var(--nav-h);padding:0 24px;display:grid;grid-template-columns:minmax(145px,1fr) auto minmax(180px,1fr);align-items:center;column-gap:38px;background:transparent;border-bottom:1px solid transparent;border-radius:0 0 25px 25px;transition:background .25s ease,border-color .25s ease}
-.nav.scrolled,.nav.menu-open{background:#070707;border-bottom-color:#ffffff20}
-.logo{width:220px;height:64px;display:flex;align-items:center}
-.logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
-.links{display:flex;gap:30px;white-space:nowrap;border:1px solid #555;border-radius:40px;padding:12px 26px;font-size:12px}
-.links a{color:#eee;text-decoration:none}
-.links a:hover{color:#aaa}
-.links a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.nav-actions{justify-self:end;display:flex;align-items:center;gap:12px}
-.cta{display:inline-flex;align-items:center;border:1px solid #777;border-radius:40px;padding:12px 20px;font:12px Inter,Arial,sans-serif;color:#eee;text-decoration:none;white-space:nowrap;background:transparent}
-.cta:hover{background:#f4f4f4;color:#080808}
-.menu-toggle{display:none;place-content:center;gap:4px;width:46px;height:46px;padding:8px;border:1px solid #777;border-radius:50%;background:transparent;cursor:pointer}
-.menu-toggle span{display:block;width:20px;height:1px;background:#f4f4f4;transition:transform .2s,opacity .2s}
-.nav.menu-open .menu-toggle span:first-child{transform:translateY(5px) rotate(45deg)}
-.nav.menu-open .menu-toggle span:nth-child(2){opacity:0}
-.nav.menu-open .menu-toggle span:last-child{transform:translateY(-5px) rotate(-45deg)}
-
-/* ---------- 4. HERO ---------- */
-/* Starts directly under the ticker; video fills it, nav floats on top */
-.hero{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - var(--ticker-h));padding-top:var(--nav-h);display:grid;place-items:center;text-align:center;background:#050505}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.58;z-index:0}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#050505bb,#05050535 60%,#05050588)}
-.hero-copy{position:relative;z-index:2}
-.welcome{font-size:20px;margin:0 0 12px;font-weight:500}
-.hero-copy h1{font:600 clamp(52px,10vw,132px)/.9 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:0}
-.descriptor{font-size:12px;color:#c7c7c7;letter-spacing:.12em;text-transform:uppercase;margin-top:27px;min-height:18px}
-
-/* ---------- 5. SERVICES ---------- */
-.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-.service{background:#080808;padding:28px 30px;min-height:150px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.service h3{font-size:17px;font-weight:500;margin:0 0 8px}
-.service p{font-size:13px;color:var(--muted);line-height:1.55;margin:0;max-width:480px}
-.service a{justify-self:end;display:inline-flex;align-items:center;gap:.4em;color:#ddd;text-decoration:none;font-size:12px;white-space:nowrap}
-.service a:hover{color:#fff;text-decoration:underline}
-
-/* ---------- 6. WHAT WE DO + INSIGHTS ---------- */
-.slider-section{padding:70px 0 130px;border-top:1px solid #222}
-.slider-heading{text-align:center;margin-bottom:32px}
-.slider-heading h2{font:500 clamp(32px,4vw,52px) Inter,sans-serif;letter-spacing:-.055em;margin:0 0 10px}
-.slider-heading p{color:var(--muted);font-size:13px;margin:0}
-.slider{display:grid;grid-template-columns:55px 1fr 55px;gap:18px;align-items:center}
-.slide-content{min-height:280px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;justify-items:center;gap:36px;padding:22px 4vw;text-align:center}
-.slide-text{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
-.slide-text h3{font:600 clamp(34px,5vw,64px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:15px 0}
-.slide-text p{font-size:14px;color:var(--muted);line-height:1.65;max-width:520px;margin:0 auto 10px}
-.slide-text a{color:#fff;text-decoration:none;font-size:12px;border-bottom:1px solid #888;padding:10px 0}
-.slide-art{width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;background:#111}
-.slide-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.arrow{width:46px;height:46px;display:grid;place-items:center;line-height:1;border:1px solid #666;border-radius:50%;background:transparent;color:#fff;font-size:22px;cursor:pointer}
-.arrow:hover{background:#f4f4f4;color:#050505}
-.arrow svg{display:block}
-.slide-art img{transition:opacity .35s ease}
-.slide-dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
-.slide-dots button{border:0;width:6px;height:6px;border-radius:50%;background:#555;padding:0;cursor:pointer}
-.slide-dots button.active{background:#fff}
-
-.what-insights{margin-top:var(--insights-gap)}
-.what-insights-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}
-.what-insights-head h3{font:500 clamp(24px,3vw,34px)/1.1 'Space Grotesk',sans-serif;margin:0}
-.what-insights-head>a{color:#eee;text-decoration:none;font-size:12px;border-bottom:1px solid #666;padding-bottom:6px;white-space:nowrap;margin-right:6px}
-.what-insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.what-insight{min-width:0;display:grid;grid-template-columns:94px minmax(0,1fr);gap:18px;align-items:center;padding:20px;border:1px solid #303030;background:#0c0c0c;color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
-.what-insight:hover{border-color:#777;transform:translateY(-2px)}
-.what-insight img{display:block;width:94px;height:116px;object-fit:cover;background:#f4f4f4}
-.what-insight-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-.what-insight-copy .meta{font-size:9px}
-.what-insight-copy strong{font:500 17px/1.15 'Space Grotesk',sans-serif}
-.what-insight-copy>span:not(.meta){font-size:11px;line-height:1.45;color:var(--muted)}
-.what-insight-copy b{font-size:11px;font-weight:500;margin-top:3px;border-bottom:1px solid #777;padding-bottom:4px}
-
-/* ---------- 7. OUR WORK ---------- */
-.work{border-top:1px solid #222}
-.work-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
-.work-head h2{font:500 clamp(34px,4vw,52px) Inter,sans-serif;letter-spacing:-.055em;margin:0}
-.workgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap-work);align-items:start}
-.workcard{display:block;background:#efefef;color:#111;text-decoration:none;overflow:hidden;border-radius:0 0 25px 25px}
-.workimage{display:block;width:100%;height:auto;background:#111;margin-bottom:18px}
-.workcard .meta{display:block;min-height:1.4em;padding:0 20px;color:#667078}
-.workcard h3{font-size:18px;font-weight:500;color:#111;margin:7px 0 0;padding:0 20px 18px}
-
-/* ---------- 8. PRODUCTS ---------- */
-.products{border-top:1px solid #222}
-.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
-.product{background:#efefef;color:#111;overflow:hidden;border-radius:8px}
-.product-image{background:#efefef;line-height:0}
-.product-image img{display:block;width:100%;height:auto;object-fit:contain}   /* full image, no crop, no extra space */
-.product-copy{padding:20px 22px 24px;background:#efefef;color:#111}
-.product-copy .meta{color:#667078}
-.product h3{font:500 24px 'Space Grotesk',sans-serif;color:#111;margin:8px 0}
-.product p{font-size:13px;color:#59636b;line-height:1.6;margin:0 0 17px}
-.home-product-explore{display:inline-block;border:1px solid #888;border-radius:24px;padding:9px 13px;background:transparent;color:#111;font:12px Inter,Arial,sans-serif;cursor:pointer}
-.home-product-explore:hover{background:#111;color:#fff}
-
-/* ---------- 9. ABOUT ---------- */
-.about{border-top:1px solid #222}
-.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start;margin-top:44px}
-.about-grid h3{font:500 28px/1.1 Inter,sans-serif;letter-spacing:-.04em;margin:0}
-.about-copy{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.about-copy p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
-.about-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px;align-items:start}
-.about-photo{overflow:hidden;line-height:0}
-.about-photo img{display:block;width:100%;height:auto;object-fit:contain}       /* full image, desktop + mobile */
-
-/* ---------- 10. CONTACT ---------- */
-.contact{padding:90px 0 70px;border-top:1px solid #222;text-align:center}
-.contact h2{font:500 clamp(32px,5vw,58px) Inter,sans-serif;letter-spacing:-.055em;margin:0}
-.contact p{color:var(--muted);font-size:14px;margin:16px 0 25px}
-
-/* ---------- 11. FOOTER ---------- */
-.footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:11px}
-.footer .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:40px}
-.footer-links{order:1}
-.social-links{order:2}
-.footer .wrap>span:first-child{order:3}
-.footer a{color:#ddd;text-decoration:none}
-.footer a:hover{color:#fff;text-decoration:underline}
-.footer-links,.social-links{display:flex;flex-wrap:wrap;align-items:center}
-.footer-links{gap:10px 26px}   /* spacing between About / Services / Work ... */
-.social-links{gap:10px 24px}   /* spacing between TikTok / Threads / ... */
-.back-top{position:fixed;right:24px;bottom:22px;z-index:900;width:46px;height:46px;display:grid;place-items:center;border:1px solid #777;border-radius:50%;background:#080808;color:#f4f4f4;text-decoration:none;font:22px/1 Arial,sans-serif;transition:background .2s,color .2s,transform .2s}
-.back-top:hover{background:#f4f4f4;color:#080808;transform:translateY(-3px)}
-
-/* ---------- 12. DETAIL DIALOG ---------- */
-.detail-dialog{width:min(900px,calc(100% - 32px));max-height:min(88vh,900px);padding:0;border:1px solid #4a4a4a;background:#101010;color:#f5f5f5;box-shadow:0 24px 90px #000b}
-.detail-dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
-.detail-dialog-head{display:flex;justify-content:flex-end;padding:12px 16px 0}
-.detail-dialog-inner{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
-.detail-dialog img{width:100%;height:100%;min-height:420px;object-fit:cover;background:#151515}
-.detail-dialog-copy{padding:32px;align-self:center}
-.detail-dialog-copy h2{font:500 clamp(28px,4vw,42px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:10px 0 16px}
-.detail-dialog-copy p{color:#d0d0d0;font-size:15px;line-height:1.7}
-.dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.dialog-actions a,.dialog-close{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border:1px solid #777;border-radius:24px;color:#f5f5f5;text-decoration:none;background:transparent;font:13px Inter,Arial,sans-serif;cursor:pointer}
-.dialog-actions a:hover,.dialog-close:hover{background:#f5f5f5;color:#080808}
-
-/* ---------- 13. RESPONSIVE ---------- */
-/* Tablet + mobile navigation (hamburger) */
-@media(max-width:1280px){
-  :root{--ticker-h:42px;--nav-h:84px}
-  .nav{left:0;right:0;transform:none;width:100%;padding:0 18px;grid-template-columns:minmax(110px,1fr) auto;column-gap:12px;border-radius:0}
-  .logo{width:170px;height:52px}
-  .menu-toggle{display:grid}
-  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;border:1px solid #333;border-top:0;border-radius:0;background:#070707;box-shadow:0 18px 32px #0009}
-  .nav.menu-open .links{display:flex}
-  .links a{display:block;padding:12px 3px;font-size:13px;border-bottom:1px solid #222}
-  .links a:last-child{border-bottom:0}
-}
-@media(max-width:900px){
-  .workgrid{grid-template-columns:1fr 1fr}
-  .what-insights-grid{grid-template-columns:1fr}
-  .what-insight{grid-template-columns:88px 1fr}
-  .what-insight img{width:88px;height:108px}
-}
-/* Mobile */
-@media(max-width:760px){
-  .wrap{width:calc(100% - 34px)}
-  .ticker{width:100%;max-width:300px}
-  .welcome{font-size:17px}
-  .hero-copy h1{font-size:clamp(44px,13vw,72px);overflow-wrap:anywhere}
-  .section{padding:62px 0}
-  .intro{font-size:13px;margin-bottom:30px}
-  .service-grid{grid-template-columns:1fr}
-  .service{padding:22px 18px;min-height:135px}
-  .service h3{font-size:15px}
-  .service a{font-size:11px}
-  .slider-section{padding:58px 0 110px}
-  .slider{grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}
-  .arrow{width:32px;height:32px}
-  .slide-content{display:flex;flex-direction:column-reverse;align-items:center;gap:18px;padding:14px 8px;min-height:0}
-  .slide-text h3{font-size:38px}
-  .slide-text p{max-width:100%}
-  .what-insights{margin-top:70px}
-  .what-insight{grid-template-columns:80px minmax(0,1fr);gap:14px;padding:16px}
-  .what-insight img{width:80px;height:102px}
-  .work-head{align-items:center}
-  .workcard h3{font-size:16px}
-  .workcard .meta,.workcard h3{padding-left:14px;padding-right:14px}
-  .product-grid{grid-template-columns:1fr;gap:16px}
-  .about-grid{grid-template-columns:1fr;gap:22px;margin-top:28px}
-  .about-copy{grid-template-columns:1fr;gap:14px}
-  .about-gallery{grid-template-columns:1fr;gap:15px}
-  .workgrid{grid-template-columns:1fr}
-  .contact{padding:64px 0 52px}
-  .footer .wrap{gap:32px}
-  .back-top{right:12px;bottom:12px;width:42px;height:42px}
-  .detail-dialog-inner{grid-template-columns:1fr}
-  .detail-dialog img{height:240px;min-height:240px}
-  .detail-dialog-copy{padding:24px}
-}
-@media(max-width:600px){
-  .nav .cta{padding:11px 14px}
-}
-@media(max-width:390px){
-  .nav{padding:0 14px}
-  .logo{width:145px;height:48px}
-  .nav-actions{gap:8px}
-  .menu-toggle{width:42px;height:42px}
-  .nav .cta{padding:10px 11px;font-size:11px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .ticker span{animation:none}
-  .ticker span:first-child{opacity:1}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/plugnet.css">
 </head>
-<body id="page-top">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="pn-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span><span class="g5"></span><span class="g6"></span></div>
+<div class="pn-glow alt" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span><span class="g5"></span><span class="g6"></span></div>
 
-<div class="top">
-  <div class="ticker" aria-label="Digital experiences, products, technology">
-    <span>Digital experiences</span><span>Products</span><span>Technology</span><span>Digital experiences</span><span>Products</span>
+<header class="pn-header">
+  <div class="wrap">
+    <nav class="pn-nav glass" aria-label="Main">
+      <a class="pn-brand" href="index.html" aria-label="Plugnet home"><img src="assets/site/plugnet-logo.png" alt="" width="34" height="37"><span>PLUGNET</span></a>
+      <div class="pn-links" id="site-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="themes.html">Theme Designs</a>
+        <a href="mockups.html">Mockup Designs</a>
+        <a href="insights.html">Insights</a>
+      </div>
+      <div class="pn-actions">
+        <a class="btn btn-sm pn-signin" href="products.html#account">Sign in</a>
+        <a class="btn btn-sm btn-primary pn-start" href="contact.html">Start a project</a>
+        <button class="pn-menu-btn" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Open menu">
+          <svg class="open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </nav>
   </div>
-</div>
+</header>
 
-<nav class="nav">
-  <a class="logo" href="#home" aria-label="Plugnet home"><img src="plugnet%202%20logo%20white%202.png" alt="Plugnet Web Enterprise"></a>
-  <div class="links" id="site-links">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="services.html">Services</a>
-    <a href="work.html">Work</a>
-    <a href="about.html">About</a>
-    <a href="products.html">Products</a>
-    <a href="themes.html">Theme Designs</a>
-    <a href="mockups.html">Mockup Designs</a>
-    <a href="insights.html">Insights</a>
-  </div>
-  <div class="nav-actions">
-    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-links"><span></span><span></span><span></span></button>
-    <a class="cta" href="contact.html">Start a project</a>
-  </div>
-</nav>
+<main id="main">
+  <!-- Hero: four slides that change by themselves -->
+  <section class="hero" aria-roledescription="carousel" aria-label="What Plugnet does" data-slider data-delay="7000">
+    <div class="wrap">
+      <div class="slides">
 
-<main>
-<section class="hero" id="home">
-  <video class="hero-video" autoplay muted loop playsinline aria-hidden="true"><source src="12716-241674181_medium.mp4" type="video/mp4"></video>
-  <div class="hero-copy"><p class="welcome">Welcome to</p><h1>Plugnet Lab</h1><div class="descriptor" id="hero-descriptor">Ideas</div></div>
-</section>
+        <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4: Web services">
+          <div class="slide-copy">
+            <p class="kicker">Web services</p>
+            <h1>Digital experiences, built to work.</h1>
+            <p class="lead">Websites, ecommerce and practical digital services for growing businesses, from the first design to hosting and care.</p>
+            <div class="slide-buttons"><a class="btn btn-primary" href="contact.html">Start a project</a><a class="btn btn-glass" href="services.html">Explore services</a></div>
+          </div>
+          <div class="slide-art art-sites">
+            <div class="frame glass one bob1"><img src="assets/home/work-courierplus.jpg" alt="CourierPlus website" width="1200" height="568"></div>
+            <div class="frame glass two bob2"><img src="assets/home/work-abrino.jpg" alt="Abrino Wears online store" width="1200" height="589"></div>
+          </div>
+        </div>
 
-<section class="section" id="services"><div class="wrap">
-  <h2 class="section-title">Services</h2>
-  <p class="intro">We bring thoughtful design and practical technology together to help businesses build, operate, and grow online.</p>
-  <div class="service-grid">
-    <article class="service"><div><h3>Website Design &amp; Development</h3><p>We create clear, responsive websites that help your audience understand your offer and take the next step.</p></div><a href="services.html#web">Explore service →</a></article>
-    <article class="service"><div><h3>Website &amp; Store Care</h3><p>Ongoing maintenance, content updates and technical support to keep digital platforms working well.</p></div><a href="services.html#care">Explore service →</a></article>
-    <article class="service"><div><h3>Plugnet Theme</h3><p>We turn approved designs into working Shopify, WordPress and WooCommerce experiences.</p></div><a href="themes.html">Explore Plugnet Theme →</a></article>
-    <article class="service"><div><h3>Email &amp; Channel Setup</h3><p>Email marketing and practical setup for channels such as Meta Ads, TikTok Ads and TikTok Shop.</p></div><a href="services.html#growth">Explore service →</a></article>
-    <article class="service"><div><h3>Web Hosting</h3><p>Hosting, domains and deployment support to keep your website available and running smoothly.</p></div><a href="services.html#hosting">Explore service →</a></article>
-    <article class="service"><div><h3>Digital Advertising Setup</h3><p>Hands-on account and campaign setup support for Meta and TikTok advertising.</p></div><a href="services.html#ads">Explore service →</a></article>
-  </div>
-  <a class="section-link" href="services.html">View all services →</a>
-</div></section>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Products">
+          <div class="slide-copy">
+            <p class="kicker">Products</p>
+            <h2>Three products. One PlugNet account.</h2>
+            <p class="lead">Flowbase for clients and teams, PulseNet for Wi-Fi hotspots and A-set for schools, all opened with a single PlugNet sign-in.</p>
+            <div class="slide-buttons"><a class="btn btn-primary" href="products.html">Explore products</a><a class="btn btn-glass" href="products.html#account">Create a PlugNet account</a></div>
+          </div>
+          <div class="slide-art art-products glass">
+            <div class="bar"><span><img src="assets/site/plugnet-logo.png" alt="" width="24" height="26"><strong>One sign-in for all of them</strong></span><small>PN-7K4Q2M</small></div>
+            <div class="big"><img class="shot" src="assets/home/product-flowbase.jpg" alt="Flowbase" width="1200" height="632" loading="lazy"></div>
+            <div class="wide"><img class="shot" src="assets/home/product-pulsenet.jpg" alt="PulseNet" width="1200" height="632" loading="lazy"></div>
+            <div class="small"><img class="shot" src="assets/home/product-aset.jpg" alt="A-set" width="1200" height="632" loading="lazy"></div>
+            <div class="names"><span>Flowbase</span><span>PulseNet</span><span>A-set</span></div>
+          </div>
+        </div>
 
-<section class="slider-section" id="what-we-do"><div class="wrap">
-  <div class="slider-heading"><h2>What we do</h2><p>A preview of our digital services, platforms and products.</p></div>
-  <div class="slider">
-    <button class="arrow" id="prev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-    <article class="slide-content">
-      <div class="slide-text"><span class="meta" id="slide-kicker">Plugnet Web Enterprise</span><h3 id="slide-title">Digital experiences<br>built to work.</h3><p id="slide-desc">Websites, ecommerce and practical digital services for growing businesses.</p><a id="slide-link" href="services.html">Explore services</a></div>
-      <div class="slide-art" id="slide-art"><img id="slide-img" src="assets/placeholders/slide-agency-dashboard.jpg" alt="Preview artwork placeholder"></div>
-    </article>
-    <button class="arrow" id="next" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-  </div>
-  <div class="slide-dots" id="slide-dots"></div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Plugnet Theme">
+          <div class="slide-copy">
+            <p class="kicker">Plugnet Theme</p>
+            <h2>Your design, turned into a working store.</h2>
+            <p class="lead">Approved designs built into Shopify, WordPress and WooCommerce themes, ready for you to sell from and edit yourself.</p>
+            <div class="slide-buttons"><a class="btn btn-primary" href="themes.html">Explore Plugnet Theme</a><a class="btn btn-glass" href="themes.html">See theme designs</a></div>
+          </div>
+          <div class="slide-art art-themes">
+            <div class="card t1 bob1"><img src="assets/home/theme-beauty.jpg" alt="Beauty store theme" width="1200" height="751" loading="lazy"></div>
+            <div class="card t2 bob2"><img src="assets/home/theme-homegoods.jpg" alt="Home goods store theme" width="1200" height="751" loading="lazy"></div>
+            <div class="card t3 bob1"><img src="assets/home/theme-agency.jpg" alt="Agency dashboard theme" width="1200" height="751" loading="lazy"></div>
+          </div>
+        </div>
 
-  <div class="what-insights">
-    <div class="what-insights-head"><h3>Learn something useful.</h3><a href="insights.html">View all insights →</a></div>
-    <div class="what-insights-grid">
-      <a class="what-insight" href="insights.html#seo-basics"><img src="assets/insights/seo-basics.jpeg" alt="SEO educational post preview" loading="lazy"><span class="what-insight-copy"><span class="meta">Plugnet Studio · Insight</span><strong>SEO</strong><span>Get found by customers searching online.</span><b>Read insight →</b></span></a>
-      <a class="what-insight" href="insights.html#ppc-advertising"><img src="assets/insights/ppc-advertising.jpeg" alt="PPC Advertising educational post preview" loading="lazy"><span class="what-insight-copy"><span class="meta">Plugnet Studio · Insight</span><strong>PPC Advertising</strong><span>Reach a targeted audience with paid campaigns.</span><b>Read insight →</b></span></a>
-      <a class="what-insight" href="insights.html#email-marketing"><img src="assets/insights/email-marketing.jpeg" alt="Email Marketing educational post preview" loading="lazy"><span class="what-insight-copy"><span class="meta">Plugnet Studio · Insight</span><strong>Email Marketing</strong><span>Build relationships and drive sales through email.</span><b>Read insight →</b></span></a>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Plug AI">
+          <div class="slide-copy">
+            <p class="kicker">Plug AI</p>
+            <h2>One assistant across everything you run.</h2>
+            <p class="lead">Plug AI sees your Flowbase clients, your PulseNet sales and your A-set classes, and answers in plain language.</p>
+            <div class="slide-buttons"><a class="btn btn-primary" href="#plug-ai">Meet Plug AI</a></div>
+          </div>
+          <div class="slide-art art-ai orbit-wrap">
+            <div class="orbit" aria-hidden="true">
+              <span class="chip c1 glass">Flowbase</span><span class="chip c2 glass">PulseNet</span><span class="chip c3 glass">A-set</span>
+            </div>
+            <div class="ring" aria-hidden="true"></div>
+            <div class="orb" aria-hidden="true"></div>
+            <div class="bubble me glass">Which clients haven't paid this month?</div>
+            <div class="bubble ai glass">4 clients, ₦1.2m in total. Want me to send them a reminder?</div>
+          </div>
+        </div>
+
+      </div>
     </div>
-  </div>
-</div></section>
+  </section>
 
-<section class="section work" id="work"><div class="wrap">
-  <div class="work-head"><h2>Our Work</h2><a class="viewall" href="work.html">View All Projects →</a></div>
-  <div class="workgrid">
-    <a class="workcard" href="work.html"><img class="workimage" src="project%2011%20b.jpg" alt="Abrino Wears storefront"><span class="meta">Ecommerce · Fashion</span><h3>Abrino Wears</h3></a>
-    <a class="workcard" href="work.html"><img class="workimage" src="project%2016b.png" alt="Bibi Beauty storefront"><span class="meta">Ecommerce · Beauty</span><h3>Bibi Beauty</h3></a>
-    <a class="workcard" href="work.html"><img class="workimage" src="project%205.jpg" alt="Obinyan and Associates legal website"><span class="meta">Business website · Legal</span><h3>Obinyan &amp; Associates</h3></a>
-    <a class="workcard" href="work.html"><img class="workimage" src="project%204.jpg" alt="CourierPlus logistics website"><span class="meta">Business website · Logistics</span><h3>CourierPlus</h3></a>
-    <a class="workcard" href="work.html"><img class="workimage" src="project%2015.jpg" alt="CrownedByVee beauty store"><span class="meta">Ecommerce · Beauty</span><h3>CrownedByVee</h3></a>
-    <a class="workcard" href="work.html"><img class="workimage" src="project%2013.jpg" alt="GIAIM nonprofit website"><span class="meta">Community · Nonprofit</span><h3>GIAIM</h3></a>
-  </div>
-</div></section>
-
-<section class="section products" id="products"><div class="wrap">
-  <h2 class="section-title">Products</h2>
-  <p class="intro">Software for business workflows, networking services, school operations and more.</p>
-  <div class="product-grid">
-    <article class="product"><div class="product-image"><img src="assets/products/flowbase-login.png" alt="Flowbase login screen preview" loading="lazy"></div><div class="product-copy"><span class="meta">Business management</span><h3>Flowbase</h3><p>Business and client management software.</p><button class="home-product-explore" type="button" data-detail-open data-detail="{&quot;title&quot;:&quot;Flowbase&quot;,&quot;kicker&quot;:&quot;Business management&quot;,&quot;description&quot;:&quot;A business and client management platform for organizing everyday workflows and operations.&quot;,&quot;url&quot;:&quot;https://flowbase-eta-eight.vercel.app/&quot;,&quot;image&quot;:&quot;assets/products/flowbase-login.png&quot;}">Explore Flowbase →</button></div></article>
-    <article class="product"><div class="product-image"><img src="assets/products/pulsenet-create-account.png" alt="PulseNet account creation screen preview" loading="lazy"></div><div class="product-copy"><span class="meta">Networking</span><h3>PulseNet</h3><p>Networking services and a Wi-Fi hotspot management platform.</p><button class="home-product-explore" type="button" data-detail-open data-detail="{&quot;title&quot;:&quot;PulseNet&quot;,&quot;kicker&quot;:&quot;Networking&quot;,&quot;description&quot;:&quot;A hotspot and network management platform for handling routers, plans, vouchers and customer sessions.&quot;,&quot;url&quot;:&quot;https://pulse-net-sepia.vercel.app/&quot;,&quot;image&quot;:&quot;assets/products/pulsenet-create-account.png&quot;}">Explore PulseNet →</button></div></article>
-    <article class="product"><div class="product-image"><img src="assets/placeholders/first design.png" alt="Academia product preview placeholder" loading="lazy"></div><div class="product-copy"><span class="meta">Education</span><h3>A-set</h3><p>An all-in-one platform for efficient school management</p><button class="home-product-explore" type="button" data-detail-open data-detail="{&quot;title&quot;:&quot;Academia&quot;,&quot;kicker&quot;:&quot;Education&quot;,&quot;description&quot;:&quot;A school management platform direction for schools and learning communities. The product is in development; this preview image is a replaceable placeholder.&quot;,&quot;url&quot;:&quot;&quot;,&quot;image&quot;:&quot;assets/placeholders/academia.svg&quot;}">Explore A-set →</button></div></article>
-  </div>
-  <a class="section-link" href="products.html">Explore all products →</a>
-</div></section>
-
-<section class="section about" id="about"><div class="wrap">
-  <h2 class="section-title">About Plugnet</h2>
-  <p class="intro">Digital craft, practical technology, and a growing vision.</p>
-  <div class="about-grid">
-    <h3>We build digital experiences and tools that help businesses move forward.</h3>
-    <div class="about-copy">
-      <p>Plugnet Web Enterprise is a digital business focused on building useful websites, ecommerce experiences and technology services for businesses and organizations.</p>
-      <p>Our work is expanding into Plugnet Theme, which turns designs into functioning platform experiences, and software products for business management, networking services and school operations.</p>
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="titles"><h2 class="section-title">Services</h2><p class="section-sub">Thoughtful design and practical technology.</p></div>
+        <p class="section-note">We help businesses build, operate and grow online.</p>
+      </div>
+      <div class="grid-services">
+        <a class="service glass lift t-violet" href="services.html#web">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span>
+          <strong>Website Design &amp; Development</strong>
+          <p>Clear, responsive websites that help your audience understand your offer and take the next step.</p>
+          <span class="link">Explore service <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="service glass lift t-blue" href="services.html#care">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+          <strong>Website &amp; Store Care</strong>
+          <p>Ongoing maintenance, content updates and technical support to keep your platforms working well.</p>
+          <span class="link">Explore service <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="service glass lift t-purple" href="themes.html">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+          <strong>Plugnet Theme</strong>
+          <p>Approved designs turned into working Shopify, WordPress and WooCommerce stores.</p>
+          <span class="link">Explore Plugnet Theme <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="service glass lift t-teal" href="services.html#growth">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <strong>Email &amp; Channel Setup</strong>
+          <p>Email marketing and setup for Meta Ads, TikTok Ads and TikTok Shop.</p>
+          <span class="link">Explore service <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="service glass lift t-indigo" href="services.html#hosting">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+          <strong>Web Hosting</strong>
+          <p>Hosting, domains and deployment support to keep your website available and fast.</p>
+          <span class="link">Explore service <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
     </div>
-  </div>
-  <div class="about-gallery">
-    <div class="about-photo"><img src="assets/placeholders/about-studio.png" alt="About studio placeholder" loading="lazy"></div>
-    <div class="about-photo"><img src="assets/placeholders/about-workshop.png" alt="About workshop placeholder" loading="lazy"></div>
-    <div class="about-photo"><img src="assets/placeholders/about-technology.png" alt="About technology placeholder" loading="lazy"></div>
-  </div>
-  <a class="section-link" href="about.html">More about Plugnet →</a>
-</div></section>
+  </section>
 
-<section class="contact" id="contact"><div class="wrap">
-  <h2>Let’s Bring Your Vision Online.</h2>
-  <p>Tell us what you’re building, improving or trying to solve.</p>
-  <a class="cta" href="contact.html">Start a project</a>
-</div></section>
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="titles"><h2 class="section-title">Products</h2><p class="section-sub">Software for the systems people use every day.</p></div>
+        <a class="link" href="products.html">Explore all products <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid-products">
+        <a class="product glass lift" href="products.html">
+          <img src="assets/home/product-flowbase.jpg" alt="Flowbase website" width="1200" height="632" loading="lazy">
+          <div class="body">
+            <span class="type">Business management</span>
+            <strong>Flowbase</strong>
+            <p>Leads, clients and businesses in one place, with your team, payments, campaigns and reports.</p>
+            <span class="link">Explore Flowbase <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="product glass lift" href="products.html">
+          <img src="assets/home/product-pulsenet.jpg" alt="PulseNet website" width="1200" height="632" loading="lazy">
+          <div class="body">
+            <span class="type">Networking</span>
+            <strong>PulseNet</strong>
+            <p>Wi-Fi hotspot billing for MikroTik routers: plans, vouchers, sessions and payments from one dashboard.</p>
+            <span class="link">Explore PulseNet <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="product glass lift" href="products.html">
+          <img src="assets/home/product-aset.jpg" alt="A-set website" width="1200" height="632" loading="lazy">
+          <div class="body">
+            <span class="type">Education</span>
+            <strong>A-set</strong>
+            <p>Academic Sets: classes, timetables, exams, attendance and report cards for schools.</p>
+            <span class="link">Explore A-set <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+      <a class="ai-strip glass lift" href="#plug-ai">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="text"><strong>Plug AI</strong><span>One assistant that works across Flowbase, PulseNet and A-set. Ask about your clients, your hotspots or your classes.</span></span>
+        <span class="link">Meet Plug AI <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="titles"><h2 class="section-title">Our Work</h2><p class="section-sub">Stores and websites we've built.</p></div>
+        <a class="link" href="work.html">View all projects <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rail">
+        <a class="project glass lift" href="work.html">
+          <img src="assets/home/work-abrino.jpg" alt="Abrino Wears website" width="1200" height="580" loading="lazy">
+          <div class="body"><small>Ecommerce · Fashion</small><strong>Abrino Wears</strong></div>
+        </a>
+        <a class="project glass lift" href="work.html">
+          <img src="assets/home/work-bibi.jpg" alt="Bibi Beauty website" width="1200" height="580" loading="lazy">
+          <div class="body"><small>Ecommerce · Beauty</small><strong>Bibi Beauty</strong></div>
+        </a>
+        <a class="project glass lift" href="work.html">
+          <img src="assets/home/work-obinyan.jpg" alt="Obinyan &amp; Associates website" width="1200" height="580" loading="lazy">
+          <div class="body"><small>Business website · Legal</small><strong>Obinyan &amp; Associates</strong></div>
+        </a>
+        <a class="project glass lift" href="work.html">
+          <img src="assets/home/work-courierplus.jpg" alt="CourierPlus website" width="1200" height="580" loading="lazy">
+          <div class="body"><small>Business website · Logistics</small><strong>CourierPlus</strong></div>
+        </a>
+        <a class="project glass lift" href="work.html">
+          <img src="assets/home/work-crownedbyvee.jpg" alt="CrownedByVee website" width="1200" height="580" loading="lazy">
+          <div class="body"><small>Ecommerce · Beauty</small><strong>CrownedByVee</strong></div>
+        </a>
+        <a class="project glass lift" href="work.html">
+          <img src="assets/home/work-giaim.jpg" alt="GIAIM website" width="1200" height="580" loading="lazy">
+          <div class="body"><small>Community · Nonprofit</small><strong>GIAIM</strong></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights -->
+  <section class="section" id="insights">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="titles"><h2 class="section-title">Insights</h2><p class="section-sub">Learn something useful.</p></div>
+        <a class="link" href="insights.html">View all insights <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rail insights">
+        <a class="insight glass lift" href="insights.html#seo-basics">
+          <img src="assets/home/insight-seo.jpg" alt="" width="864" height="1080" loading="lazy">
+          <div class="body"><strong>Search Engine Optimization</strong><p>Get found by customers searching online.</p><span class="link">Read insight <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="insight glass lift" href="insights.html#ppc-advertising">
+          <img src="assets/home/insight-ppc.jpg" alt="" width="864" height="1080" loading="lazy">
+          <div class="body"><strong>PPC Advertising</strong><p>Reach a targeted audience with paid campaigns.</p><span class="link">Read insight <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="insight glass lift" href="insights.html#email-marketing">
+          <img src="assets/home/insight-email.jpg" alt="" width="864" height="1080" loading="lazy">
+          <div class="body"><strong>Email Marketing</strong><p>Build relationships and drive sales through email.</p><span class="link">Read insight <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="insight glass lift" href="insights.html#social-media-marketing">
+          <img src="assets/home/insight-social.jpg" alt="" width="864" height="1080" loading="lazy">
+          <div class="body"><strong>Social Media Marketing</strong><p>Reach your audience and grow your brand.</p><span class="link">Read insight <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="insight glass lift" href="insights.html#marketing-automation">
+          <img src="assets/home/insight-automation.jpg" alt="" width="864" height="1080" loading="lazy">
+          <div class="body"><strong>Marketing Automation</strong><p>Save time on repeat tasks and nurture leads.</p><span class="link">Read insight <span aria-hidden="true">→</span></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plug AI -->
+  <section class="section" id="plug-ai">
+    <div class="wrap">
+      <div class="ai-panel">
+        <div class="ai-copy">
+          <p class="kicker">Plug AI</p>
+          <h2>Ask your business anything.</h2>
+          <p class="lead">Plug AI connects Flowbase, PulseNet and A-set, so one question reaches all of your work: clients, hotspots, classes and payments.</p>
+          <div class="chat" id="ai-chat" aria-live="polite" aria-label="Conversation with Plug AI">
+            <div class="bubble me glass bob1">How did my hotspots do this week?</div>
+            <div class="bubble ai glass bob2">312 vouchers sold, 18% more than last week. Campus Gate was your busiest router.</div>
+            <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <form class="ask glass" data-ask="ai-chat">
+            <label class="sr-only" for="ask-ai">Ask Plug AI</label>
+            <input id="ask-ai" type="text" placeholder="Ask Plug AI anything…" autocomplete="off">
+            <button type="submit" aria-label="Send"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <a class="btn btn-white" href="products.html">Meet Plug AI</a>
+        </div>
+        <div class="ai-art orbit-wrap" aria-hidden="true">
+          <div class="orbit" aria-hidden="true">
+              <span class="chip c1 glass">Flowbase</span><span class="chip c2 glass">PulseNet</span><span class="chip c3 glass">A-set</span>
+            </div>
+          <div class="ring pulse-ring"></div>
+          <div class="orb"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="about glass">
+        <div class="head"><h2 class="section-title">About</h2><p class="section-sub">Digital craft, practical technology and a growing vision.</p></div>
+        <div class="text">
+          <p>Plugnet Web Enterprise builds useful websites, ecommerce experiences and technology services for businesses and organisations.</p>
+          <p>Our work is growing into Plugnet Theme, software for business, networking and schools, and Plug AI to connect them.</p>
+          <a class="link" href="about.html">More about Plugnet <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing banner -->
+  <section class="section closing-section" id="contact">
+    <div class="wrap">
+      <div class="closing">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(190,180,255,.28)" stroke-width="1"><line x1="396" y1="83" x2="546" y2="146"/><line x1="396" y1="83" x2="215" y2="69"/><line x1="775" y1="50" x2="655" y2="46"/><line x1="775" y1="50" x2="761" y2="176"/><line x1="642" y1="174" x2="689" y2="187"/><line x1="642" y1="174" x2="693" y2="212"/><line x1="87" y1="233" x2="113" y2="209"/><line x1="87" y1="233" x2="63" y2="202"/><line x1="63" y1="202" x2="46" y2="214"/><line x1="101" y1="58" x2="89" y2="107"/><line x1="101" y1="58" x2="164" y2="114"/><line x1="512" y1="367" x2="505" y2="338"/><line x1="512" y1="367" x2="474" y2="386"/><line x1="164" y1="114" x2="170" y2="124"/><line x1="164" y1="114" x2="187" y2="69"/><line x1="748" y1="418" x2="771" y2="437"/><line x1="748" y1="418" x2="657" y2="391"/><line x1="689" y1="187" x2="693" y2="212"/><line x1="1152" y1="40" x2="1157" y2="70"/><line x1="1152" y1="40" x2="1036" y2="152"/><line x1="1016" y1="142" x2="1036" y2="152"/><line x1="1016" y1="142" x2="973" y2="140"/><line x1="187" y1="69" x2="215" y2="69"/><line x1="378" y1="363" x2="384" y2="266"/><line x1="378" y1="363" x2="474" y2="386"/><line x1="230" y1="264" x2="196" y2="225"/><line x1="230" y1="264" x2="303" y2="261"/><line x1="761" y1="176" x2="809" y2="200"/><line x1="761" y1="176" x2="689" y2="187"/><line x1="655" y1="46" x2="642" y2="174"/><line x1="89" y1="107" x2="164" y2="114"/><line x1="809" y1="200" x2="827" y2="270"/><line x1="384" y1="266" x2="303" y2="261"/><line x1="384" y1="266" x2="468" y2="301"/><line x1="546" y1="146" x2="642" y2="174"/><line x1="546" y1="146" x2="655" y2="46"/><line x1="941" y1="314" x2="907" y2="261"/><line x1="941" y1="314" x2="994" y2="417"/><line x1="629" y1="388" x2="657" y2="391"/><line x1="629" y1="388" x2="570" y2="299"/><line x1="866" y1="141" x2="809" y2="200"/><line x1="866" y1="141" x2="973" y2="140"/><line x1="1157" y1="70" x2="1036" y2="152"/><line x1="505" y1="338" x2="468" y2="301"/><line x1="196" y1="225" x2="113" y2="209"/><line x1="65" y1="301" x2="90" y2="315"/><line x1="65" y1="301" x2="88" y2="343"/><line x1="907" y1="261" x2="827" y2="270"/><line x1="1036" y1="152" x2="973" y2="140"/><line x1="994" y1="417" x2="907" y2="261"/><line x1="570" y1="299" x2="505" y2="338"/><line x1="570" y1="299" x2="512" y2="367"/><line x1="90" y1="315" x2="88" y2="343"/><line x1="771" y1="437" x2="657" y2="391"/><line x1="468" y1="301" x2="512" y2="367"/><line x1="46" y1="214" x2="87" y2="233"/><line x1="215" y1="69" x2="164" y2="114"/><line x1="170" y1="124" x2="187" y2="69"/><line x1="474" y1="386" x2="505" y2="338"/><line x1="113" y1="209" x2="63" y2="202"/></g><g fill="#e6e2ff"><circle class="tw tw0" cx="396" cy="83" r="3.2"/><circle class="tw tw1" cx="775" cy="50" r="2.4"/><circle class="tw tw2" cx="642" cy="174" r="3.2"/><circle class="tw tw0" cx="87" cy="233" r="2.4"/><circle class="tw tw1" cx="63" cy="202" r="3.2"/><circle class="tw tw2" cx="101" cy="58" r="2"/><circle class="tw tw0" cx="512" cy="367" r="2"/><circle class="tw tw1" cx="164" cy="114" r="1.6"/><circle class="tw tw2" cx="748" cy="418" r="2"/><circle class="tw tw0" cx="689" cy="187" r="2"/><circle class="tw tw1" cx="1152" cy="40" r="2"/><circle class="tw tw2" cx="1016" cy="142" r="2"/><circle class="tw tw0" cx="187" cy="69" r="1.6"/><circle class="tw tw1" cx="378" cy="363" r="3.2"/><circle class="tw tw2" cx="230" cy="264" r="2"/><circle class="tw tw0" cx="761" cy="176" r="2.4"/><circle class="tw tw1" cx="655" cy="46" r="2.4"/><circle class="tw tw2" cx="89" cy="107" r="1.6"/><circle class="tw tw0" cx="809" cy="200" r="2"/><circle class="tw tw1" cx="384" cy="266" r="3.2"/><circle class="tw tw2" cx="546" cy="146" r="2.4"/><circle class="tw tw0" cx="941" cy="314" r="2.4"/><circle class="tw tw1" cx="303" cy="261" r="2"/><circle class="tw tw2" cx="629" cy="388" r="1.6"/><circle class="tw tw0" cx="866" cy="141" r="3.2"/><circle class="tw tw1" cx="1157" cy="70" r="3.2"/><circle class="tw tw2" cx="505" cy="338" r="3.2"/><circle class="tw tw0" cx="196" cy="225" r="3.2"/><circle class="tw tw1" cx="65" cy="301" r="3.2"/><circle class="tw tw2" cx="907" cy="261" r="1.6"/><circle class="tw tw0" cx="1036" cy="152" r="3.2"/><circle class="tw tw1" cx="827" cy="270" r="3.2"/><circle class="tw tw2" cx="693" cy="212" r="1.6"/><circle class="tw tw0" cx="994" cy="417" r="2"/><circle class="tw tw1" cx="570" cy="299" r="1.6"/><circle class="tw tw2" cx="90" cy="315" r="2"/><circle class="tw tw0" cx="771" cy="437" r="3.2"/><circle class="tw tw1" cx="973" cy="140" r="2"/><circle class="tw tw2" cx="468" cy="301" r="1.6"/><circle class="tw tw0" cx="46" cy="214" r="2.4"/><circle class="tw tw1" cx="215" cy="69" r="1.6"/><circle class="tw tw2" cx="88" cy="343" r="1.6"/><circle class="tw tw0" cx="170" cy="124" r="1.6"/><circle class="tw tw1" cx="474" cy="386" r="2"/><circle class="tw tw2" cx="113" cy="209" r="1.6"/><circle class="tw tw0" cx="657" cy="391" r="2.4"/></g></svg>
+        <div class="inner">
+          <h2>Let's bring your vision online.</h2>
+          <p>Tell us what you're building, improving or trying to solve.</p>
+          <a class="btn btn-white" href="contact.html">Start a project</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<dialog class="detail-dialog" id="detail-dialog" aria-label="Product details">
-  <div class="detail-dialog-head"><button class="dialog-close" type="button" data-dialog-close aria-label="Close details">Close ×</button></div>
-  <div class="detail-dialog-inner">
-    <img src="" alt="">
-    <div class="detail-dialog-copy">
-      <span class="meta"></span><h2></h2><p class="description"></p>
-      <div class="dialog-actions"><a class="live-link" href="" target="_blank" rel="noopener" hidden>View live product ↗</a><a href="contact.html">Ask us about this ↗</a></div>
+<footer class="pn-footer">
+  <div class="wrap">
+    <div class="copy"><img src="assets/site/plugnet-logo.png" alt="" width="26" height="28"><span>Plugnet Web Enterprise · © <span data-year>2026</span></span></div>
+    <nav aria-label="Footer">
+      <a href="about.html">About</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="products.html">Products</a><a href="themes.html">Theme Designs</a><a href="mockups.html">Mockup Designs</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.tiktok.com/@plugnetstudio" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.threads.com/@_plug_net" target="_blank" rel="noopener noreferrer">Threads</a><a href="https://www.facebook.com/592444473955215" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/_plug_net/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
   </div>
-</dialog>
+</footer>
 
-<footer class="footer"><div class="wrap">
-  <span>Plugnet Web Enterprise · © 2026</span>
-  <span class="footer-links"><a href="about.html">About</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="products.html">Products</a><a href="themes.html">Theme Designs</a><a href="mockups.html">Mockup Designs</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a></span>
-  <span class="social-links" aria-label="Follow Plugnet"><a href="https://www.tiktok.com/@plugnetstudio" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.threads.com/@_plug_net" target="_blank" rel="noopener noreferrer">Threads</a><a href="https://www.facebook.com/592444473955215" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/_plug_net/" target="_blank" rel="noopener noreferrer">Instagram</a></span>
-</div></footer>
-
-<a class="back-top" href="#page-top" aria-label="Back to top" title="Back to top">↑</a>
-
-<script>
-/* Hero descriptor rotation */
-(function(){
-  var words=['Ideas','Systems','Digital experiences'],i=0,el=document.getElementById('hero-descriptor');
-  setInterval(function(){
-    i=(i+1)%words.length;
-    el.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-7px)'}],{duration:220}).onfinish=function(){
-      el.textContent=words[i];
-      el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:280});
-    };
-  },3000);
-})();
-
-/* What-we-do slider */
-(function(){
-  var slides=[
-    {img:'assets/placeholders/slide-agency-dashboard.jpg',k:'Plugnet Web Enterprise',t:'Digital experiences<br>built to work.',d:'Websites, ecommerce and practical digital services for growing businesses.',href:'services.html',cta:'Explore services'},
-    {img:'assets/placeholders/slide-beauty-theme.jpg',k:'Plugnet Theme',t:'Designs made<br>ready for the web.',d:'Approved designs brought to life on Shopify, WordPress and WooCommerce.',href:'themes.html',cta:'Explore Plugnet Theme'},
-    {img:'assets/products/flowbase-login.png',k:'Software products',t:'Tools for the<br>systems people use.',d:'Flowbase, PulseNet and Academia — products in progress for business, networking and education.',href:'products.html',cta:'Explore products'},
-    {img:'assets/placeholders/slide-homegoods-theme.jpg',k:'Plugnet Theme',t:'Platform themes<br>built around your work.',d:'Implementation capability for Shopify, with more platform themes planned.',href:'themes.html',cta:'Explore Plugnet Theme'}
-  ];
-  var si=0,dots=document.getElementById('slide-dots');
-  slides.forEach(function(_,n){var b=document.createElement('button');b.setAttribute('aria-label','Show slide '+(n+1));b.onclick=function(){show(n)};dots.appendChild(b)});
-  function show(n){
-    si=(n+slides.length)%slides.length;var s=slides[si],a=document.getElementById('slide-link');
-    document.getElementById('slide-kicker').textContent=s.k;
-    document.getElementById('slide-title').innerHTML=s.t;
-    document.getElementById('slide-desc').textContent=s.d;
-    var im=document.getElementById('slide-img');im.style.opacity=0;setTimeout(function(){im.src=s.img;im.alt=s.k+' preview';im.style.opacity='';},180);
-    a.href=s.href;a.textContent=s.cta;
-    Array.prototype.forEach.call(dots.children,function(d,x){d.classList.toggle('active',x===si)});
-  }
-  document.getElementById('prev').onclick=function(){show(si-1)};
-  document.getElementById('next').onclick=function(){show(si+1)};
-  setInterval(function(){show(si+1)},6500);
-  show(0);
-})();
-
-/* Nav: black background after scrolling; mobile menu toggle */
-(function(){
-  var nav=document.querySelector('.nav'),btn=nav.querySelector('.menu-toggle');
-  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  function setMenu(open){nav.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')}
-  btn.addEventListener('click',function(){setMenu(!nav.classList.contains('menu-open'))});
-  nav.querySelectorAll('.links a').forEach(function(l){l.addEventListener('click',function(){setMenu(false)})});
-})();
-
-/* Product detail dialog */
-(function(){
-  var dialog=document.getElementById('detail-dialog');
-  document.querySelectorAll('[data-detail-open]').forEach(function(button){
-    button.addEventListener('click',function(){
-      var data=JSON.parse(button.dataset.detail),img=dialog.querySelector('img'),live=dialog.querySelector('.live-link');
-      img.src=data.image;img.alt=data.title+' preview';
-      dialog.querySelector('.meta').textContent=data.kicker;
-      dialog.querySelector('h2').textContent=data.title;
-      dialog.querySelector('.description').textContent=data.description;
-      if(data.url){live.href=data.url;live.hidden=false}else{live.hidden=true}
-      dialog.showModal();
-    });
-  });
-  dialog.querySelector('[data-dialog-close]').addEventListener('click',function(){dialog.close()});
-  dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close()});
-})();
-</script>
+<script src="assets/site/plugnet.js" defer></script>
 </body>
 </html>
