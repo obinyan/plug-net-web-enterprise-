@@ -68,7 +68,7 @@ main{overflow-x:clip}
 .lift:hover{transform:translateY(-5px);border-color:rgba(176,164,255,.55)}
 
 /* ---------- 4. TOP MENU ---------- */
-.pn-header{padding-top:24px}
+.pn-header{padding-top:24px;z-index:30}
 .pn-header .wrap{max-width:1480px}
 .pn-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 20px;border-radius:22px;position:relative}
 .pn-brand{display:flex;align-items:center;gap:12px}
@@ -619,7 +619,7 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
 /* ---------- 16. TABLET (and the menu for smaller laptops) ---------- */
 @media (max-width:1300px){
   .pn-menu-btn{display:grid}
-  .pn-links{display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);flex-direction:column;gap:2px;padding:12px;border-radius:20px;background:rgba(16,14,64,.96);border:1px solid var(--line);box-shadow:0 30px 80px rgba(4,3,30,.6);z-index:20}
+  .pn-links{display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);flex-direction:column;gap:2px;padding:12px;border-radius:20px;background:#120f45;border:1px solid var(--line);box-shadow:0 30px 80px rgba(4,3,30,.6);z-index:20}
   .pn-links a{padding:14px 14px;border-radius:12px;font-size:16px}
   .pn-links a:hover{background:rgba(255,255,255,.06)}
   .pn-nav.open .pn-links{display:flex}
