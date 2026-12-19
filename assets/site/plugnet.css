@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{position:relative;margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{position:relative;margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
@@ -68,7 +68,7 @@ main{overflow-x:clip}
 .lift:hover{transform:translateY(-5px);border-color:rgba(176,164,255,.55)}
 
 /* ---------- 4. TOP MENU ---------- */
-.pn-header{padding-top:24px;z-index:30}
+.pn-header{position:sticky;top:0;padding-top:24px;z-index:30}
 .pn-header .wrap{max-width:1480px}
 .pn-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 20px;border-radius:22px;position:relative}
 .pn-brand{display:flex;align-items:center;gap:12px}
@@ -265,7 +265,7 @@ main{overflow-x:clip}
 .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .finder .count{margin:0;font-size:14px;color:var(--muted)}
 .grid-svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.svc-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:28px 26px 26px;border-radius:24px;background:radial-gradient(260px 180px at 100% 0,var(--tone-soft),transparent 70%),rgba(255,255,255,.05);scroll-margin-top:24px}
+.svc-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:28px 26px 26px;border-radius:24px;background:radial-gradient(260px 180px at 100% 0,var(--tone-soft),transparent 70%),rgba(255,255,255,.05);scroll-margin-top:120px}
 .svc-card[hidden]{display:none}
 .svc-card .bar{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--tone),transparent)}
 .svc-card .tag{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--kicker)}
@@ -307,7 +307,7 @@ main{overflow-x:clip}
 }
 
 /* Products page */
-.showcase{display:flex;flex-wrap:wrap;align-items:center;gap:56px;scroll-margin-top:24px}
+.showcase{display:flex;flex-wrap:wrap;align-items:center;gap:56px;scroll-margin-top:120px}
 .showcase+.showcase{margin-top:96px}
 .showcase.flip{flex-direction:row-reverse}
 .showcase .shot{flex:1 1 520px;min-width:0;position:relative;padding:14px;border-radius:28px;background:radial-gradient(420px 260px at 50% 0,var(--tone-soft),transparent 70%),rgba(255,255,255,.05);box-shadow:0 40px 120px rgba(8,6,60,.5)}
@@ -474,7 +474,7 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
 
 /* Mockup Designs page */
 .grid-mockups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.grid-mockups .theme img{aspect-ratio:4/5}
+.grid-mockups .theme img{aspect-ratio:16/11;object-position:left top;background:#05061f}
 .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .compare .item{padding:28px;border-radius:24px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(220px 160px at 100% 0,var(--tone-soft),transparent 70%),rgba(255,255,255,.05)}
 .compare strong{font-size:22px}
@@ -505,7 +505,7 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
 
 /* Insights page */
 .grid-insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.grid-insights .theme{scroll-margin-top:24px}
+.grid-insights .theme{scroll-margin-top:120px}
 .grid-insights .theme img{aspect-ratio:4/5;object-position:top;background:#fff}
 .grid-insights .theme:target{border-color:var(--accent)}
 .art-posters{position:relative;height:460px}
@@ -572,14 +572,14 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
 .legal-hero .lead{margin:20px 0 0;max-width:680px;font-size:19px;line-height:1.6;color:var(--muted)}
 .legal-hero .updated{display:inline-flex;margin-top:22px;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--soft)}
 .legal{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start;padding-bottom:80px}
-.toc{position:sticky;top:24px;border-radius:22px;padding:20px}
+.toc{position:sticky;top:120px;border-radius:22px;padding:20px}
 .toc strong{display:block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--link);margin-bottom:10px}
 .toc ol{margin:0;padding:0;list-style:none;display:grid;gap:2px;counter-reset:toc}
 .toc a{display:flex;gap:10px;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.35;color:var(--muted)}
 .toc a::before{counter-increment:toc;content:counter(toc);color:var(--link);font-weight:700;min-width:16px}
 .toc a:hover{background:rgba(255,255,255,.06);color:#fff}
 .legal-body{border-radius:28px;padding:44px 48px}
-.legal-body section{scroll-margin-top:24px}
+.legal-body section{scroll-margin-top:120px}
 .legal-body section+section{margin-top:36px;padding-top:36px;border-top:1px solid rgba(255,255,255,.1)}
 .legal-body h2{margin:0 0 14px;font-size:26px;letter-spacing:-.015em}
 .legal-body p,.legal-body li{font-size:16px;line-height:1.75;color:var(--muted)}
@@ -617,12 +617,12 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
 @keyframes pn-tw{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* ---------- 16. TABLET (and the menu for smaller laptops) ---------- */
-@media (max-width:1300px){
+@media (max-width:1340px){
   .pn-menu-btn{display:grid}
   .pn-links{display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);flex-direction:column;gap:2px;padding:12px;border-radius:20px;background:#120f45;border:1px solid var(--line);box-shadow:0 30px 80px rgba(4,3,30,.6);z-index:20}
   .pn-links a{padding:14px 14px;border-radius:12px;font-size:16px}
   .pn-links a:hover{background:rgba(255,255,255,.06)}
-  .pn-nav.open .pn-links{display:flex}
+  .pn-nav.open .pn-links{display:flex;max-height:calc(100vh - 120px);overflow-y:auto}
 }
 @media (max-width:1024px){
   :root{--pad:24px}
@@ -756,3 +756,18 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
 /* ---------- 18. STRAIGHT-EDGED CARDS ---------- */
 /* Product, work and insight cards have square corners on every screen size. */
 .product,.project,.feature,.insight,.grid-insights .theme,.showcase .shot{border-radius:0}
+
+/* ---------- 19. FIXED MENU BAR ---------- */
+/* The bar stays at the top while the page scrolls, on every screen size. Links scroll to sit just below it. */
+[id]{scroll-margin-top:120px}
+.pn-header .pn-nav{background:rgba(14,14,52,.82)}
+@media (max-width:640px){
+  .pn-header{padding-top:12px}
+  [id],.svc-card,.showcase,.grid-insights .theme,.legal-body section{scroll-margin-top:96px}
+}
+/* Nine menu links: a little tighter on laptop screens so everything stays on one line. */
+@media (min-width:1341px) and (max-width:1480px){
+  .pn-links{gap:14px;font-size:14.5px}
+  .pn-nav{gap:12px}
+  .pn-actions .btn{padding-left:16px;padding-right:16px}
+}
