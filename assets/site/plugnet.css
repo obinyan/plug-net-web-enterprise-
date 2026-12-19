@@ -27,22 +27,24 @@ main,header,footer{position:relative;z-index:1}
 main{overflow-x:clip}
 
 /* ---------- 2. MOVING COLOURS ---------- */
-/* Two sets of soft glows drift across the page; the violet set fades in and out over the blue one. */
+/* Soft glows that drift across the page, matching the design: large blurred circles.
+   A second set in other shades fades in and out over the first, so the colours shift in a loop. */
 .pn-glow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.pn-glow span{position:absolute;width:62vmax;height:62vmax;max-width:900px;max-height:900px;border-radius:50%;opacity:.75}
-.pn-glow .g1{left:52%;top:-6%;background:radial-gradient(circle,#4b3cff 0,rgba(75,60,255,0) 68%);animation:pn-drift1 22s ease-in-out infinite}
-.pn-glow .g2{left:-18%;top:11%;background:radial-gradient(circle,#1f5cff 0,rgba(31,92,255,0) 68%);animation:pn-drift2 26s ease-in-out infinite}
-.pn-glow .g3{left:58%;top:29%;background:radial-gradient(circle,#7a3cff 0,rgba(122,60,255,0) 68%);animation:pn-drift1 30s ease-in-out infinite reverse}
-.pn-glow .g4{left:-14%;top:47%;background:radial-gradient(circle,#2a6bff 0,rgba(42,107,255,0) 68%);animation:pn-drift2 24s ease-in-out infinite}
-.pn-glow .g5{left:55%;top:64%;background:radial-gradient(circle,#5a3dff 0,rgba(90,61,255,0) 68%);animation:pn-drift1 28s ease-in-out infinite}
-.pn-glow .g6{left:0;top:82%;background:radial-gradient(circle,#2150ff 0,rgba(33,80,255,0) 68%);animation:pn-drift2 32s ease-in-out infinite reverse}
+.pn-glow span{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.pn-glow .g1{width:clamp(420px,57vw,820px);aspect-ratio:1;left:52%;top:-4%;background:#4b3cff;opacity:.62;animation:pn-drift1 22s ease-in-out infinite}
+.pn-glow .g2{width:clamp(380px,49vw,700px);aspect-ratio:1;left:-15%;top:9%;background:#1f5cff;opacity:.5;animation:pn-drift2 26s ease-in-out infinite}
+.pn-glow .g3{width:clamp(400px,53vw,760px);aspect-ratio:1;left:60%;top:26%;background:#7a3cff;opacity:.42;animation:pn-drift1 30s ease-in-out infinite reverse}
+.pn-glow .g4{width:clamp(380px,47vw,680px);aspect-ratio:1;left:-11%;top:43%;background:#2a6bff;opacity:.4;animation:pn-drift1 22s ease-in-out infinite}
+.pn-glow .g5{width:clamp(400px,53vw,760px);aspect-ratio:1;left:55%;top:58%;background:#5a3dff;opacity:.45;animation:pn-drift2 26s ease-in-out infinite}
+.pn-glow .g6{width:clamp(380px,50vw,720px);aspect-ratio:1;left:5%;top:74%;background:#2150ff;opacity:.45;animation:pn-drift1 30s ease-in-out infinite reverse}
 .pn-glow.alt{animation:pn-fade 18s ease-in-out infinite}
-.pn-glow.alt .g1{background:radial-gradient(circle,#8a3cff 0,rgba(138,60,255,0) 68%)}
-.pn-glow.alt .g2{background:radial-gradient(circle,#4b2cff 0,rgba(75,44,255,0) 68%)}
-.pn-glow.alt .g3{background:radial-gradient(circle,#2f62ff 0,rgba(47,98,255,0) 68%)}
-.pn-glow.alt .g4{background:radial-gradient(circle,#7b3cff 0,rgba(123,60,255,0) 68%)}
-.pn-glow.alt .g5{background:radial-gradient(circle,#2a5cff 0,rgba(42,92,255,0) 68%)}
-.pn-glow.alt .g6{background:radial-gradient(circle,#6a3cff 0,rgba(106,60,255,0) 68%)}
+.pn-glow.alt .g1{background:#7d3cff}
+.pn-glow.alt .g2{background:#4a3cff}
+.pn-glow.alt .g3{background:#3d52ff}
+.pn-glow.alt .g4{background:#6a3cff}
+.pn-glow.alt .g5{background:#2f5bff}
+.pn-glow.alt .g6{background:#5a3cff}
+@media (max-width:640px){.pn-glow span{filter:blur(60px)}}
 
 /* Colour tones used by service cards and tiles */
 .t-violet{--tone:#8b7bff;--tone-deep:#4b3cd6;--tone-soft:rgba(139,123,255,.33);--tone-glow:rgba(139,123,255,.4)}
@@ -67,14 +69,17 @@ main{overflow-x:clip}
 
 /* ---------- 4. TOP MENU ---------- */
 .pn-header{padding-top:24px}
+.pn-header .wrap{max-width:1480px}
 .pn-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 20px;border-radius:22px;position:relative}
 .pn-brand{display:flex;align-items:center;gap:12px}
 .pn-brand img{width:34px;height:37px;object-fit:contain}
 .pn-brand span{font-family:"Bruno Ace",Inter,sans-serif;font-size:19px;letter-spacing:.06em}
-.pn-links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:500}
+.pn-links{display:flex;flex-wrap:nowrap;gap:clamp(10px,1.4vw,24px);font-size:15px;font-weight:500;white-space:nowrap}
 .pn-links a{padding:10px 4px;color:var(--muted)}
 .pn-links a:hover,.pn-links a[aria-current="page"]{color:#fff}
-.pn-actions{display:flex;align-items:center;gap:10px}
+.pn-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.pn-actions .btn{white-space:nowrap}
+.pn-brand{flex-shrink:0}
 .pn-signin{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff}
 .pn-menu-btn{display:none;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .pn-menu-btn svg{width:20px;height:20px}
@@ -151,7 +156,7 @@ main{overflow-x:clip}
 /* ---------- 8. PRODUCTS ---------- */
 .grid-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
 .product{display:flex;flex-direction:column;border-radius:26px;overflow:hidden}
-.product img{width:100%;aspect-ratio:19/10;object-fit:cover;object-position:left top}
+.product img{width:100%;aspect-ratio:1440/631;object-fit:cover;object-position:left top}
 .product .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px}
 .product .type{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--kicker)}
 .product strong{font-size:30px;letter-spacing:-.01em}
@@ -167,7 +172,7 @@ main{overflow-x:clip}
 /* ---------- 9. WORK ---------- */
 .rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
 .project{display:flex;flex-direction:column;border-radius:24px;overflow:hidden}
-.project img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.project img{width:100%;aspect-ratio:2.1;object-fit:cover;object-position:top}
 .project .body{padding:18px 22px 22px}
 .project small{font-size:13px;color:#b9bbe8}
 .project strong{display:block;margin-top:4px;font-size:20px}
@@ -215,6 +220,9 @@ main{overflow-x:clip}
 .closing svg{position:absolute;inset:0;width:100%;height:100%;animation:pn-pan 40s ease-in-out infinite}
 .closing svg .tw{animation:pn-tw 4s ease-in-out infinite}
 .closing svg .tw1{animation-delay:1.3s}.closing svg .tw2{animation-delay:2.6s}
+.closing canvas.stars{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
+.closing.has-stars canvas.stars{display:block}
+.closing.has-stars svg{display:none}
 .closing .inner{position:relative}
 .closing h2{margin:0 auto;max-width:760px;font-size:56px;line-height:1.06;letter-spacing:-.03em}
 .closing p{margin:18px auto 0;max-width:540px;font-size:18px;line-height:1.6;color:var(--soft)}
@@ -303,7 +311,7 @@ main{overflow-x:clip}
 .showcase+.showcase{margin-top:96px}
 .showcase.flip{flex-direction:row-reverse}
 .showcase .shot{flex:1 1 520px;min-width:0;position:relative;padding:14px;border-radius:28px;background:radial-gradient(420px 260px at 50% 0,var(--tone-soft),transparent 70%),rgba(255,255,255,.05);box-shadow:0 40px 120px rgba(8,6,60,.5)}
-.showcase .shot img{width:100%;aspect-ratio:19/10;object-fit:cover;object-position:left top;border-radius:18px}
+.showcase .shot img{width:100%;aspect-ratio:1440/631;object-fit:cover;object-position:left top;border-radius:0}
 .showcase .shot .badge{position:absolute;left:28px;bottom:-18px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:rgba(22,20,80,.85);font-size:14px;font-weight:600}
 .showcase .shot .badge i{width:9px;height:9px;border-radius:50%;background:#7fe0c0;box-shadow:0 0 12px #7fe0c0}
 .showcase .info{flex:1 1 420px;min-width:0}
@@ -353,12 +361,12 @@ main{overflow-x:clip}
 .art-stack .s3{right:6%;bottom:0;width:56%;rotate:2deg}
 .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .feature{position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden}
-.feature img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.feature img{width:100%;aspect-ratio:2.1;object-fit:cover;object-position:top}
 .feature .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:8px}
 .feature .type{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--kicker)}
 .feature strong{font-size:28px;letter-spacing:-.01em}
 .feature p{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}
-.feature.small img{aspect-ratio:16/9;object-position:center}
+.feature.small img{aspect-ratio:16/9;object-fit:contain;object-position:center;background:rgba(8,8,40,.55)}
 .grid-work{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin-top:24px}
 .grid-work .project[hidden]{display:none}
 .project p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
@@ -609,7 +617,7 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
 @keyframes pn-tw{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* ---------- 16. TABLET (and the menu for smaller laptops) ---------- */
-@media (max-width:1180px){
+@media (max-width:1300px){
   .pn-menu-btn{display:grid}
   .pn-links{display:none;position:absolute;left:0;right:0;top:calc(100% + 10px);flex-direction:column;gap:2px;padding:12px;border-radius:20px;background:rgba(16,14,64,.96);border:1px solid var(--line);box-shadow:0 30px 80px rgba(4,3,30,.6);z-index:20}
   .pn-links a{padding:14px 14px;border-radius:12px;font-size:16px}
@@ -744,3 +752,7 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
   .slide,.lift,.btn{transition:none}
   .lift:hover{transform:none}
 }
+
+/* ---------- 18. STRAIGHT-EDGED CARDS ---------- */
+/* Product, work and insight cards have square corners on every screen size. */
+.product,.project,.feature,.insight,.grid-insights .theme,.showcase .shot{border-radius:0}
