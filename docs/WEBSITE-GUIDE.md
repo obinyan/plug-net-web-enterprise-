@@ -13,7 +13,7 @@ The company website for PlugNet Web Enterprise. Plain HTML, one shared styleshee
 | `products.html` | Flowbase and PulseNet (live links), A-set (request a demo), One PlugNet account |
 | `work.html` | Featured work and **8 live projects** with filters (commerce, business, community) |
 | `about.html` | Who we are (founded by Emmanuel Obinyan, based in Lagos, Nigeria), three areas of focus, team, how we work |
-| `themes.html` | **Live demos** (Velora, WorkMode, Lifeline, opening `demos/`) and three theme designs (storefront, business, digital product) |
+| `themes.html` | **Live demos** (Velora, WorkMode, Lifeline, opening `demos/`) and **The designs**: the same 14 designs as the mockups page (5 PlugNet originals first) |
 | `mockups.html` | **11 mockup cards (14 designs)**: 5 PlugNet originals plus 6 redesigns we own, each with a pop-up and a whole-page view |
 | `demos/` | The live theme demos: plain files exported from the PlugNet Themes kit (`Plugnet-themes` folder). Don't edit by hand: change the kit, run `npm run export:win`, copy `out/` here. The empty `.nojekyll` file at the top of the site must stay, or GitHub Pages hides the demos' `_next` folder |
 | `insights.html` | Five marketing guides (open in a pop-up, full size link) |
@@ -51,6 +51,8 @@ The source designs are on the "PlugNet theme mockups" design canvas. The old bor
 ### 19 Dec 2026 (night)
 - Mockups page: the borrowed designs replaced with the 14 new mockups (5 PlugNet originals first); pop-up now has "See the whole page"; hero art uses Velora, the fashion app and Ìsinmi.
 - Work page: the mockup tile now shows WorkMode.
+- Menu: the page you are on is a filled purple pill and links get a soft background on hover, on desktop and in the phone menu (`plugnet.css`, section 20).
+- Themes page: hero pictures and "The designs" grid now use the new designs (Velora, WorkMode, Lifeline first, then the rest); Work page theme tile now shows Velora. No borrowed design pictures are used anywhere now.
 - Themes page: new "Live demos" section and a "Try the live demos" button; the demos live in `demos/` (Velora store, WorkMode bookings, Lifeline donations).
 - Homepage: the PlugNet Theme slide now shows Velora, WorkMode and Lifeline (`assets/home/theme-velora.jpg`, `theme-workmode.jpg`, `theme-lifeline.jpg`).
 
