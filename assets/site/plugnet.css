@@ -72,7 +72,7 @@ main{overflow-x:clip}
 .pn-header .wrap{max-width:1480px}
 .pn-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 20px;border-radius:22px;position:relative}
 .pn-brand{display:flex;align-items:center;gap:12px}
-.pn-brand img{width:34px;height:37px;object-fit:contain}
+.pn-brand img{width:auto;height:32px;display:block}
 .pn-brand span{font-family:"Bruno Ace",Inter,sans-serif;font-size:19px;letter-spacing:.06em}
 .pn-links{display:flex;flex-wrap:nowrap;gap:clamp(10px,1.4vw,24px);font-size:15px;font-weight:500;white-space:nowrap}
 .pn-links a{padding:10px 4px;color:var(--muted)}
@@ -641,7 +641,7 @@ dialog.pn-dialog[open]{animation:pn-rise .35s ease both}
   .pn-header .wrap{padding-left:14px;padding-right:14px}
   .pn-nav{padding:8px 8px 8px 14px;border-radius:18px}
   .pn-brand{gap:9px}
-  .pn-brand img{width:26px;height:28px}
+  .pn-brand img{width:auto;height:27px}
   .pn-brand span{font-size:16px}
   .pn-actions{gap:6px}
   .pn-actions .btn-sm{padding:0 14px;font-size:14px}

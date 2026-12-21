@@ -32,6 +32,7 @@ The company website for PlugNet Web Enterprise. Plain HTML, one shared styleshee
 ## 3. Files
 - `assets/site/plugnet.css`: the whole design (numbered sections: colours, moving colours, menu, buttons, cards, each page, fixed menu bar, phones).
 - `assets/site/plugnet.js`: menu, Plug AI ask boxes, search and filters, the picture pop-up, hero slider, moving constellation, footer year.
+- `assets/site/plugnet-wordmark.svg`: the Plugnet. logo (folded P + lugnet + blue dot) in the menu bar. `assets/site/plugnet-mark.svg`: the folded P alone (footer and small spots). `favicon.png`: the browser-tab and phone icon (the P on a dark rounded square).
 - `assets/home/`: pictures used on the pages. `assets/insights/`: the full-size guides.
 - Placeholder links until the PlugNet account site and a Plug AI page exist: "Sign in", "Create a PlugNet account" and "Meet Plug AI" go to `products.html`. When accounts.plugnetwebenterprise.com.ng goes live, "Sign in" points there.
 
@@ -47,6 +48,9 @@ The source designs are on the "PlugNet theme mockups" design canvas. The old bor
 **Before going public:** the Velora hero bag shows a real brand logo and its product photos look like brand photos; Lifeline uses news photos of real people. Replace them, or confirm the rights.
 
 ## 5. Change log
+
+### 21 Dec 2026
+- New logo: the old plug logo and PLUGNET lettering replaced with the Plugnet. logo in the menu bar, the folded P in the footer and on the products card, and a new browser-tab icon.
 
 ### 19 Dec 2026 (night)
 - Mockups page: the borrowed designs replaced with the 14 new mockups (5 PlugNet originals first); pop-up now has "See the whole page"; hero art uses Velora, the fashion app and Ìsinmi.
